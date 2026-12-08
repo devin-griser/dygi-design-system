@@ -1,6 +1,6 @@
 {
   "name": "dygi-design-system",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Colours, type and icons for dygi.org and DYGI Drive",
   "private": true,
   "exports": {

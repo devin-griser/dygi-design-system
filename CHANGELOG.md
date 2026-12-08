@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0, unreleased
+## 0.3.0, 2026-12-08
 
 - Added a tweak panel to the docs. It shows on preview links and locally, never on the shared link, and copies changes out for a pull request.
 - Added a reference under each component (classes, states and dials) and a built Do and Don't for eight of them.
