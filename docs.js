@@ -30,6 +30,8 @@
     else nodes = [...p.children];
     return nodes.map(n => fmt(n)).filter(Boolean).join('\n\n');
   };
+  // Component dials: variables a component reads that point at a main token, so it can be tuned on its own.
+  const DIALS = { 'text-input': ['--dg-input-bg'], 'date-block': ['--dg-date-bg'], 'event-card': ['--dg-date-bg'], 'event-row': ['--dg-date-bg'], 'newsletter-sign-up': ['--dg-input-bg'], 'empty-state': ['--dg-input-bg'] };
   if (main) {
     main.querySelectorAll('.comp').forEach(comp => {
       const panel = comp.querySelector('[data-demo] .theme');
@@ -38,6 +40,15 @@
       wrap.className = 'code-wrap';
       wrap.innerHTML = '<div class="code-head"><span>HTML</span><button class="copy" type="button"><i data-lucide="copy"></i>Copy</button></div><pre class="code" data-theme="dark"><code></code></pre>';
       wrap.querySelector('code').textContent = sampleFor(panel);
+      // Reference: the classes, states and dials, read from the demo so it can't drift from it.
+      const classes = [...new Set([...panel.querySelectorAll('[class]')].flatMap(e => [...e.classList]).filter(c => c.startsWith('dg-')))];
+      const states = [...new Set([...panel.querySelectorAll('.state-label, .variant')].map(e => e.textContent.trim()))];
+      const dials = DIALS[comp.id] || [];
+      const row = (k, v) => v.length ? `<tr><th>${k}</th><td>${v.map(x => `<code>${x}</code>`).join('')}</td></tr>` : '';
+      const ref = document.createElement('table');
+      ref.className = 'ref';
+      ref.innerHTML = row('Classes', classes) + row('States', states) + `<tr><th>Dials</th><td>${dials.length ? dials.map(x => `<code>${x}</code>`).join('') : 'None. It reads the main tokens only.'}</td></tr>`;
+      comp.append(ref);
       comp.append(wrap);
     });
   }
@@ -130,4 +141,44 @@
     const open = document.body.classList.toggle('nav-open');
     btn.setAttribute('aria-expanded', open);
   });
+
+  // Contrast: every pair the sites use, in both themes, recomputed whenever a value changes.
+  const PAIRS = [
+    ['--text', '--bg', 'Text on the page', 4.5],
+    ['--text-2', '--bg', 'Secondary text on the page', 4.5],
+    ['--text-3', '--bg', 'Quietest text on the page', 4.5],
+    ['--text', '--surface', 'Text on cards', 4.5],
+    ['--text-2', '--surface', 'Secondary text on cards', 4.5],
+    ['--orange-ink', '--orange', 'Button text on orange', 4.5],
+    ['--orange-ink', '--orange-hover', 'Button text on hover', 4.5],
+    ['--link', '--bg', 'Link text', 4.5],
+    ['--orange', '--bg', 'Focus ring on the page', 3],
+  ];
+  const rgb = v => {
+    v = v.trim();
+    if (v.startsWith('#')) { let h = v.slice(1); if (h.length === 3) h = [...h].map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); }
+    const m = v.match(/rgba?\(([^)]+)\)/); return m ? m[1].split(',').slice(0, 3).map(Number) : [0, 0, 0];
+  };
+  const lum = c => { const [r, g, b] = c.map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+  const ratio = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+  const box = document.querySelector('.contrast');
+  window.dgRefresh = () => {
+    if (box) {
+      box.innerHTML = ['light', 'dark'].map(t => `<div class="contrast-theme" data-theme="${t}"></div>`).join('');
+      box.querySelectorAll('.contrast-theme').forEach(el => {
+        const cs = getComputedStyle(el);
+        el.innerHTML = PAIRS.map(([fg, bg, name, need]) => {
+          const r = ratio(cs.getPropertyValue(fg), cs.getPropertyValue(bg));
+          const ok = r >= need;
+          return `<div class="cpair${ok ? '' : ' fails'}"><span class="aa" style="color:var(${fg});background:var(${bg});border:1px solid var(--line)">Aa</span><div>${name}<small>${fg.slice(2)} on ${bg.slice(2)}</small></div><div class="ratio">${r.toFixed(1)} to 1<b>${ok ? 'Passes' : 'Fails'}</b></div></div>`;
+        }).join('');
+      });
+    }
+    document.querySelectorAll('.sw').forEach(sw => {
+      const v = '--' + sw.querySelector('small').textContent.trim();
+      const val = getComputedStyle(sw.closest('.theme')).getPropertyValue(v).trim();
+      if (val.startsWith('#')) sw.querySelector('code').textContent = val;
+    });
+  };
+  window.addEventListener('load', () => window.dgRefresh());
 })();
