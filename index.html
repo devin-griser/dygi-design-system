@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=Silkscreen&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
 <script src="https://unpkg.com/lucide@1.88.0/dist/umd/lucide.min.js"></script>
 <style>
   * { box-sizing: border-box; }
@@ -73,6 +74,22 @@
   .use { background: var(--surface); border-radius: var(--r); padding: 28px; }
   .use ol { margin: 0; padding-left: 20px; }
   .use li { margin: 8px 0; }
+
+  .comp { padding-top: 48px; }
+  .comp > h3 { font-size: var(--size-h4); margin-bottom: 8px; }
+  .comp > p { color: var(--text-2); margin: 0 0 20px; max-width: 620px; }
+  .theme { min-width: 0; }
+  .theme-name { margin: 0 0 20px; font-size: var(--size-small); color: var(--text-2); }
+  .variant { margin: 24px 0 12px; font-weight: 600; font-size: var(--size-small); }
+  .theme-name + .variant { margin-top: 0; }
+  .states { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px 24px; }
+  .states.stack { flex-direction: column; align-items: stretch; }
+  .states + .states { margin-top: 24px; }
+  .state { display: grid; gap: 8px; justify-items: start; min-width: 0; }
+  .states.stack .state { justify-items: stretch; }
+  .state-label { font-size: var(--size-small); color: var(--text-3); }
+  .nw { white-space: nowrap; }
+  .frame { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
 
   @media (max-width: 960px) {
     .wrap { padding: 36px 20px 72px; }
@@ -144,6 +161,215 @@
     </div>
   </section>
 
+  <section id="components">
+    <h2>Components</h2>
+    <p class="sub">These are the parts Drive already uses, now in <a href="components.css" download>components.css</a>. Each one shows on the light theme for dygi.org and the dark theme for Drive. Class names start with dg-.</p>
+
+    <div class="comp">
+      <h3>Buttons</h3>
+      <p>Use the primary button for the one main action on a screen, the secondary button for a second choice, and the text link inside a sentence.</p>
+      <div class="themes" data-demo>
+        <div class="theme" data-theme="light">
+          <p class="theme-name">Light</p>
+          <p class="variant">Primary</p>
+          <div class="states">
+            <div class="state"><span class="state-label">Default</span><button class="dg-btn dg-btn-primary">Book a party <i data-lucide="arrow-right"></i></button></div>
+            <div class="state"><span class="state-label">Hover</span><button class="dg-btn dg-btn-primary is-hover">Book a party</button></div>
+            <div class="state"><span class="state-label">Focus</span><button class="dg-btn dg-btn-primary is-focus">Book a party</button></div>
+            <div class="state"><span class="state-label">Disabled</span><button class="dg-btn dg-btn-primary" disabled>Book a party</button></div>
+          </div>
+          <p class="variant">Secondary</p>
+          <div class="states">
+            <div class="state"><span class="state-label">Default</span><button class="dg-btn dg-btn-secondary">See the classes</button></div>
+            <div class="state"><span class="state-label">Hover</span><button class="dg-btn dg-btn-secondary is-hover">See the classes</button></div>
+            <div class="state"><span class="state-label">Focus</span><button class="dg-btn dg-btn-secondary is-focus">See the classes</button></div>
+            <div class="state"><span class="state-label">Disabled</span><button class="dg-btn dg-btn-secondary" disabled>See the classes</button></div>
+          </div>
+          <p class="variant">Text link</p>
+          <div class="states">
+            <div class="state"><span class="state-label">Default</span><a class="dg-link" href="#components">hello@dygi.org</a></div>
+            <div class="state"><span class="state-label">Hover</span><a class="dg-link is-hover" href="#components">hello@dygi.org</a></div>
+            <div class="state"><span class="state-label">Focus</span><a class="dg-link is-focus" href="#components">hello@dygi.org</a></div>
+            <div class="state"><span class="state-label">Disabled</span><a class="dg-link" aria-disabled="true">hello@dygi.org</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp">
+      <h3>Text input</h3>
+      <p>Use it for anything a person types. The label sits above, and a hint line below can say what happens with the answer.</p>
+      <div class="themes" data-demo>
+        <div class="theme" data-theme="light">
+          <p class="theme-name">Light</p>
+          <div class="states stack">
+            <div class="state"><span class="state-label">Empty</span>
+              <div class="dg-field"><label for="in-email">Email</label><input class="dg-input" id="in-email" type="email"><p class="dg-hint">Your confirmation and the day-of details go here.</p></div>
+            </div>
+            <div class="state"><span class="state-label">Filled</span>
+              <div class="dg-field"><label for="in-name">Your name</label><input class="dg-input" id="in-name" value="Sam Carter"></div>
+            </div>
+            <div class="state"><span class="state-label">Focus</span>
+              <div class="dg-field"><label for="in-address">Party address</label><input class="dg-input is-focus" id="in-address" placeholder="Start typing the address"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp">
+      <h3>Toggle</h3>
+      <p>Use it for a yes or no choice that changes the booking, like the nonprofit discount.</p>
+      <div class="themes" data-demo>
+        <div class="theme" data-theme="light">
+          <p class="theme-name">Light</p>
+          <div class="states stack">
+            <div class="state"><span class="state-label">Off</span><label class="dg-toggle"><input type="checkbox"> Booking for a nonprofit? Take 20% off the $799</label></div>
+            <div class="state"><span class="state-label">On</span><label class="dg-toggle"><input type="checkbox" checked> Booking for a nonprofit? Take 20% off the $799</label></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp">
+      <h3>Option chips</h3>
+      <p>Use them when a person picks one answer from a short list, like how many kids are coming.</p>
+      <div class="themes" data-demo>
+        <div class="theme" data-theme="light">
+          <p class="theme-name">Light</p>
+          <div class="states">
+            <div class="state"><span class="state-label">Default</span><button class="dg-chip" aria-pressed="false">9 to 16</button></div>
+            <div class="state"><span class="state-label">Selected</span><button class="dg-chip" aria-pressed="true">Up to 8</button></div>
+            <div class="state"><span class="state-label">Disabled</span><button class="dg-chip" disabled>25 and up</button></div>
+          </div>
+          <div class="states stack">
+            <div class="state"><span class="state-label">How many kids, in a row</span>
+              <div class="dg-chips" role="group" aria-label="How many kids">
+                <button class="dg-chip" aria-pressed="true">Up to 8</button>
+                <button class="dg-chip" aria-pressed="false">9 to 16</button>
+                <button class="dg-chip" aria-pressed="false">17 to 24</button>
+                <button class="dg-chip" aria-pressed="false">25 and up</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp">
+      <h3>Date tile</h3>
+      <p>Use a row of tiles to pick a date. The month shows on the first tile and on the first of each month, and booked days are greyed out.</p>
+      <div class="themes" data-demo>
+        <div class="theme" data-theme="light">
+          <p class="theme-name">Light</p>
+          <div class="states">
+            <div class="state"><span class="state-label">First tile</span><button class="dg-day" aria-pressed="false"><small>Dec</small><span>Wed</span><b>9</b></button></div>
+            <div class="state"><span class="state-label">Default</span><button class="dg-day" aria-pressed="false"><small>&nbsp;</small><span>Thu</span><b>10</b></button></div>
+            <div class="state"><span class="state-label">Selected</span><button class="dg-day" aria-pressed="true"><small>&nbsp;</small><span>Sat</span><b>12</b></button></div>
+            <div class="state"><span class="state-label">Booked</span><button class="dg-day is-booked" disabled><small>&nbsp;</small><span>Fri</span><b>11</b></button></div>
+          </div>
+          <div class="states stack">
+            <div class="state"><span class="state-label">In a row</span>
+              <div class="dg-dates" role="group" aria-label="Date">
+                <button class="dg-day" aria-pressed="false"><small>Dec</small><span>Wed</span><b>9</b></button>
+                <button class="dg-day" aria-pressed="false"><small>&nbsp;</small><span>Thu</span><b>10</b></button>
+                <button class="dg-day is-booked" disabled><small>&nbsp;</small><span>Fri</span><b>11</b></button>
+                <button class="dg-day" aria-pressed="true"><small>&nbsp;</small><span>Sat</span><b>12</b></button>
+                <button class="dg-day" aria-pressed="false"><small>&nbsp;</small><span>Sun</span><b>13</b></button>
+                <button class="dg-day is-booked" disabled><small>&nbsp;</small><span>Mon</span><b>14</b></button>
+                <button class="dg-day" aria-pressed="false"><small>&nbsp;</small><span>Tue</span><b>15</b></button>
+                <button class="dg-day" aria-pressed="false"><small>&nbsp;</small><span>Wed</span><b>16</b></button>
+                <button class="dg-day" aria-pressed="false"><small>&nbsp;</small><span>Thu</span><b>17</b></button>
+              </div>
+              <p class="dg-hint">Greyed-out days are booked. Scroll right for more dates.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp">
+      <h3>Step header</h3>
+      <p>Use it to number the steps of a form, so people can see what comes next.</p>
+      <div class="themes" data-demo>
+        <div class="theme" data-theme="light">
+          <p class="theme-name">Light</p>
+          <h3 class="dg-step-head"><span class="dg-step-num">1</span>Where's the party?</h3>
+          <h3 class="dg-step-head"><span class="dg-step-num">2</span>When?</h3>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp">
+      <h3>Total bar</h3>
+      <p>Use it to keep the total and the next step in view. Drive pins it to the bottom of the screen on phones.</p>
+      <div class="themes" data-demo>
+        <div class="theme" data-theme="light">
+          <p class="theme-name">Light</p>
+          <div class="frame">
+            <div class="dg-total-bar">
+              <div class="dg-total"><span>Total</span><b>$799</b></div>
+              <button class="dg-btn dg-btn-primary">Pay $799</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp">
+      <h3>Offer card</h3>
+      <p>Use it to send people down one of the main paths through the site, like parties or schools.</p>
+      <div class="themes" data-demo>
+        <div class="theme" data-theme="light">
+          <p class="theme-name">Light</p>
+          <div class="states stack">
+            <div class="state"><span class="state-label">Default</span>
+              <a class="dg-offer" href="#components"><b>Parties</b><span>$799 for two hours, plus a trip charge past 30 miles. Book and pay online.</span><i>Book a party</i></a>
+            </div>
+            <div class="state"><span class="state-label">Hover</span>
+              <a class="dg-offer is-hover" href="#components"><b>Schools and programs</b><span>Pick from classes in coding, PC building, AI and Microsoft Office, then plan them with us on a call.</span><i>See the classes</i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp">
+      <h3>Info list card</h3>
+      <p>Use it for the short facts people need before they decide. A row can hold a sentence or a two-column list.</p>
+      <div class="themes" data-demo>
+        <div class="theme" data-theme="light">
+          <p class="theme-name">Light</p>
+          <div class="dg-info">
+            <div class="dg-info-row"><h3>We bring</h3><p>The truck, eight gaming PCs, headphones and two DYGI staff. We arrive 30 minutes before the start to set up.</p></div>
+            <div class="dg-info-row"><h3>You need</h3><p>Save a flat spot to park the truck.</p></div>
+            <div class="dg-info-row"><h3>Party start times</h3>
+              <ul class="dg-info-list"><li><span>Weekdays</span><span>4 pm to 8 pm</span></li><li><span>Saturdays</span><span>10 am to 8 pm</span></li><li><span>Sundays</span><span>11 am to 5 pm</span></li></ul>
+            </div>
+            <div class="dg-info-row"><h3>Cancelling</h3>
+              <ul class="dg-info-list"><li><span>7 or more days before</span><span>75% back</span></li><li><span>3 to 6 days before</span><span>50% back</span></li><li><span>Inside 3 days</span><span>No refund</span></li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp">
+      <h3>Timeline</h3>
+      <p>Use it to show what happens in order. It runs down the page, and the <code class="nw">dg-timeline-across</code> class runs it across on wide screens.</p>
+      <div class="themes" data-demo>
+        <div class="theme" data-theme="light">
+          <p class="theme-name">Light</p>
+          <div class="dg-timeline">
+            <div class="dg-timeline-step"><h3>We pull up</h3><p>The music is on as we park, and our staff hop out with high fives and swag.</p></div>
+            <div class="dg-timeline-step"><h3>Set up</h3><p>We ask who plays what and check every PC before the kids sit down.</p></div>
+            <div class="dg-timeline-step"><h3>Rules</h3><p>We go over the truck rules before anyone plays.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section>
     <h2>How to use it</h2>
     <p class="sub">These hold on both sites.</p>
@@ -166,6 +392,7 @@
         <li>dygi.org adds <code>data-theme="light"</code> to the <code>html</code> tag. Drive uses the default dark theme.</li>
         <li>Use the variables, like <code>var(--orange)</code> and <code>var(--size-h2)</code>, never the hex or pixel values. If something isn't covered, ask Devin before adding a value.</li>
         <li>Icons come from <code>lucide-react</code>, or <code>lucide@1.88.0</code> on a plain page.</li>
+        <li>For the components, import <code>dygi-design-system/components.css</code> after the tokens. Their class names start with <code>dg-</code>.</li>
       </ol>
     </div>
   </section>
@@ -194,7 +421,17 @@
     const hex = p.slice(0, 3).map(n => (+n).toString(16).padStart(2, '0')).join('');
     return p[3] !== undefined && +p[3] < 1 ? `#${hex} at ${Math.round(+p[3] * 100)}%` : `#${hex}`;
   };
-  document.querySelectorAll('.theme').forEach(t => {
+  // Each component is written once in a light panel. This copies it into a dark panel beside it.
+  document.querySelectorAll('[data-demo]').forEach(box => {
+    const dark = box.querySelector('.theme').cloneNode(true);
+    dark.dataset.theme = 'dark';
+    dark.querySelector('.theme-name').textContent = 'Dark';
+    dark.querySelectorAll('[id]').forEach(el => el.id += '-dark');
+    dark.querySelectorAll('label[for]').forEach(el => el.htmlFor += '-dark');
+    box.append(dark);
+  });
+
+  document.querySelectorAll('.theme:has(.swatches)').forEach(t => {
     const cs = getComputedStyle(t);
     t.querySelector('.swatches').innerHTML = COLOURS.map(([v, name]) => {
       const raw = cs.getPropertyValue(v).trim();
