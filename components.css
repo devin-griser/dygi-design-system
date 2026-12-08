@@ -207,8 +207,8 @@
 .dg-figure figcaption { margin-top: 10px; font-family: var(--body); font-size: var(--size-small); line-height: 1.45; color: var(--text-2); }
 
 /* Quote: someone's words, with who said it and their role. */
-.dg-quote { margin: 0; max-width: 620px; padding-left: 20px; border-left: 2px solid var(--line-strong); }
-.dg-quote p { margin: 0; font-family: var(--body); font-size: var(--size-body); font-weight: 400; line-height: var(--body-leading); color: var(--text); text-wrap: pretty; }
+.dg-quote { margin: 0; max-width: 620px; }
+.dg-quote p { margin: 0; padding-left: 20px; border-left: 2px solid var(--line-strong); font-family: var(--body); font-size: var(--size-body); font-weight: 400; line-height: var(--body-leading); color: var(--text); text-wrap: pretty; }
 .dg-quote footer { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-family: var(--body); font-size: var(--size-small); line-height: 1.4; color: var(--text-2); }
 /* Use a square photo cropped to the face, so the person is readable at 40px. */
 .dg-quote footer img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; background: var(--surface); }
