@@ -1,5 +1,9 @@
 # Changelog
 
+## Next
+
+- Added DYGI's official logo, stacked and horizontal, as SVG files in `logo/`, with a Logo page in the docs. They're David Le's Dec 5 exports, unchanged.
+
 ## 0.3.0, 2026-12-08
 
 - Added a tweak panel to the docs. It shows on preview links and locally, never on the shared link, and copies changes out for a pull request.

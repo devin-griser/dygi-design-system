@@ -1,11 +1,16 @@
 {
   "name": "dygi-design-system",
   "version": "0.3.0",
-  "description": "Colours, type and icons for dygi.org and DYGI Drive",
+  "description": "Logo, colours, type and icons for dygi.org and DYGI Drive",
   "private": true,
   "exports": {
     "./tokens.css": "./tokens.css",
-    "./components.css": "./components.css"
+    "./components.css": "./components.css",
+    "./logo/*": "./logo/*"
   },
-  "files": ["tokens.css", "components.css"]
+  "files": [
+    "tokens.css",
+    "components.css",
+    "logo"
+  ]
 }

@@ -1,6 +1,6 @@
 # DYGI design system
 
-The colours, type and icons for dygi.org and DYGI Drive. Both sites install this repo, so they read the same values.
+The logo, colours, type and icons for dygi.org and DYGI Drive. Both sites install this repo, so they read the same values.
 
 See it: https://dygi-design-system.vercel.app
 
@@ -23,6 +23,7 @@ Then load the tokens before your own CSS:
 - Load the fonts from Google Fonts: Archivo (width and weight axes), Inter, and Silkscreen if the page has pixel art.
 - dygi.org adds `data-theme="light"` to the `html` tag. Drive uses the default dark theme.
 - Use the variables, like `var(--orange)` and `var(--size-h2)`, never the hex or pixel values.
+- The logo files are in `logo/`, stacked and horizontal. Use them as they are.
 - Icons come from `lucide-react`, or `lucide@1.88.0` on a plain page, at a 2px stroke.
 
 ## Proposing a change

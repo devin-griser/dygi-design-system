@@ -30,6 +30,13 @@
   .logo { font-weight: 900; font-stretch: 125%; font-size: 20px; letter-spacing: -0.01em; }
   .logo span { color: var(--orange); }
 
+  .logos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .logo-tile { background: var(--bg); color: var(--text); border: 1px solid var(--line-strong); border-radius: var(--r); padding: 40px 28px 20px; display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+  .logo-tile .mark { display: flex; align-items: center; justify-content: center; min-height: 160px; }
+  .logo-tile .mark img { max-width: 100%; }
+  .logo-tile.stacked .mark img { height: 140px; }
+  .logo-tile.horizontal .mark img { height: 56px; }
+  .logo-tile .theme-head { margin: 0; }
   .themes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
   .theme { background: var(--bg); color: var(--text); border: 1px solid var(--line-strong); border-radius: var(--r); padding: 28px; }
   .theme-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; gap: 12px; }
@@ -98,6 +105,7 @@
   @media (max-width: 960px) {
     .wrap { padding: 36px 20px 72px; }
     .themes { grid-template-columns: 1fr; }
+    .logos { grid-template-columns: 1fr; }
     .type-row { grid-template-columns: 1fr; gap: 8px; }
     .rules li { grid-template-columns: 1fr; gap: 4px; }
     section { padding-top: 56px; }
@@ -120,7 +128,7 @@
     <p class="lede">The colours, type, icons and components for dygi.org and DYGI Drive. Both sites install this one package, so a change here reaches both.</p>
     <div class="cards">
       <a class="card" href="#install"><b>Install it</b><span>Add the package to a site and load the fonts.</span></a>
-      <a class="card" href="#colours"><b>Foundations</b><span>Colours, type, icons and the rules for using them.</span></a>
+      <a class="card" href="#colours"><b>Foundations</b><span>The logo, colours, type, icons and the rules for using them.</span></a>
       <a class="card" href="#components"><b>Components</b><span>Buttons, inputs, cards and event lists, with code to copy.</span></a>
       <a class="card" href="examples.html"><b>Examples</b><span>Real sections built from the components.</span></a>
     </div>
@@ -150,6 +158,20 @@
       <li><b>Propose changes as a pull request</b><span>Change the tokens, a component or this page on a branch. Vercel posts a preview link, Devin reviews and merges, and the change gets a version number and a line in the changelog.</span></li>
       <li><b>Sites update on purpose</b><span>A site stays on the version it installed. To update, change the version in the install line, run the site and check its pages.</span></li>
     </ul>
+  </section>
+
+  <section id="logo" data-group="Foundations">
+    <h2>Logo</h2>
+    <p class="sub">These are DYGI's official logo files, exported by David Le on Dec 5. Use them as they are, and don't trace, redraw or recolour them.</p>
+    <div class="logos">
+      <div class="logo-tile stacked" data-theme="light"><div class="mark"><img src="logo/dygi-logo-stacked.svg" alt="DYGI"></div><div class="theme-head"><h3>Stacked</h3><p><a href="logo/dygi-logo-stacked.svg" download>Download SVG</a></p></div></div>
+      <div class="logo-tile stacked" data-theme="dark"><div class="mark"><img src="logo/dygi-logo-stacked.svg" alt="DYGI"></div><div class="theme-head"><h3>Stacked</h3><p>On Drive's dark theme</p></div></div>
+      <div class="logo-tile horizontal" data-theme="light"><div class="mark"><img src="logo/dygi-logo-horizontal.svg" alt="DYGI"></div><div class="theme-head"><h3>Horizontal</h3><p><a href="logo/dygi-logo-horizontal.svg" download>Download SVG</a></p></div></div>
+      <div class="logo-tile horizontal" data-theme="dark"><div class="mark"><img src="logo/dygi-logo-horizontal.svg" alt="DYGI"></div><div class="theme-head"><h3>Horizontal</h3><p>On Drive's dark theme</p></div></div>
+    </div>
+    <h3 class="h3">In a site</h3>
+    <p class="sub">The files come with the package. The logo is the same orange as <code>--orange</code>, #fb8500, on both themes.</p>
+    <pre class="code" data-theme="dark"><code>import logo from "dygi-design-system/logo/dygi-logo-horizontal.svg";</code></pre>
   </section>
 
   <section id="colours" data-group="Foundations">
