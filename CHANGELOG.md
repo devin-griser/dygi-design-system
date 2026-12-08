@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0, 2026-12-08
+
+- Added components.css with the parts DYGI Drive already uses: buttons and the text link, the text input, the toggle, option chips, the date tile, the step header, the total bar, the offer card, the info list card and the timeline. Their type sizes now sit on the scale.
+- Added --r-sm, a 12px small corner for inputs, date tiles and the step number badge.
+- The toggle turns on in the text colour, like selected chips, and inputs on the light theme sit on white with a border.
+- Added the section header, status label, date block, photo with caption, quote, footer, event card, event row, newsletter sign-up and empty state.
+- The reference page is now set up like developer docs: a side menu, search, an Install page, and an HTML sample with a Copy button under every component.
+- Added an Examples page with real sections built from the components: upcoming events, an empty events list, the top of a program page, Drive's booking form and the footer.
+
 ## 0.1.0, 2026-12-08
 
 - First version: colours for dygi.org (light) and Drive (dark), one orange, the type scale, Lucide icons, and the rules for using them.

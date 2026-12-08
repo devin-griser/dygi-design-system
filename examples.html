@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DYGI design system: examples</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="docs.css">
+<script src="https://unpkg.com/lucide@1.88.0/dist/umd/lucide.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--body); font-size: var(--size-body); line-height: var(--body-leading); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+  .top { padding-top: 56px; padding-bottom: 24px; }
+  .logo { font-family: var(--display); font-weight: 900; font-stretch: 125%; font-size: 20px; letter-spacing: -0.01em; }
+  .top h1 { margin: 28px 0 0; font-family: var(--display); font-size: var(--size-h1); font-stretch: var(--display-width); font-weight: var(--display-weight-h1); letter-spacing: var(--display-tracking-h1); line-height: var(--display-leading); }
+  .top p { margin: 20px 0 0; max-width: 620px; color: var(--text-2); }
+  .ex { padding: 72px 0; border-top: 1px solid var(--line); background: var(--bg); color: var(--text); }
+  .uses { margin: 0 0 28px; font-size: var(--size-small); color: var(--text-3); }
+  .uses a { color: inherit; }
+  .program { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+  .program h2 { margin: 0; font-family: var(--display); font-size: var(--size-h1); font-stretch: var(--display-width); font-weight: var(--display-weight-h1); letter-spacing: var(--display-tracking-h1); line-height: var(--display-leading); }
+  .program .one-line { margin: 16px 0 0; font-size: var(--size-h4); line-height: 1.35; color: var(--text-2); }
+  .program .dg-quote { margin-top: 28px; }
+  .program .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .booking { max-width: 640px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .booking .dg-total-bar { border: 1px solid var(--line-strong); border-radius: var(--r); }
+  .rows-head { margin: 48px 0 12px; font-size: var(--size-small); font-weight: 600; color: var(--text-2); }
+  @media (max-width: 960px) {
+    .wrap { padding: 0 20px; }
+    .top { padding-top: 36px; }
+    .ex { padding: 56px 0; }
+    .program { grid-template-columns: 1fr; gap: 28px; }
+  }
+</style>
+</head>
+<body>
+<header class="docs-top">
+  <a class="brand" href="index.html"><span class="logo">DYGI</span><span>Design system</span></a>
+  <span class="ver">v0.2.0</span>
+  <nav class="top-links"><a href="index.html">Docs</a><a href="https://github.com/devin-griser/dygi-design-system">GitHub</a></nav>
+</header>
+<div class="wrap top">
+  <h1 style="margin-top:0">Examples</h1>
+  <p>These are real sections built from the components, so you can see how the parts fit together. The events here are samples.</p>
+  <p><a class="dg-link" href="index.html#components">Back to the docs</a></p>
+</div>
+
+<section class="ex" id="events">
+  <div class="wrap">
+    <p class="uses">Upcoming events on dygi.org. Uses: section header, event card, date block, status label, buttons, event row</p>
+    <div class="dg-section-head">
+      <div><h2>Upcoming events</h2><p>Where to find DYGI next.</p></div>
+      <a class="dg-link" href="#events">See all</a>
+    </div>
+    <div class="dg-event-grid">
+      <article class="dg-event">
+        <div class="dg-date"><small>Jan</small><b>16</b></div>
+        <div><h3>Drive open play day</h3>
+          <ul class="dg-meta"><li><i data-lucide="map-pin"></i>Northside community center, Minneapolis</li><li><i data-lucide="clock"></i>Sat, 1 pm to 4 pm</li></ul>
+          <div class="dg-labels"><span class="dg-label">Free</span><span class="dg-label">Ages 8 to 14</span></div></div>
+        <div class="dg-event-foot"><button class="dg-btn dg-btn-secondary">Save a spot</button></div>
+      </article>
+      <article class="dg-event is-full">
+        <div class="dg-date"><small>Jan</small><b>23</b></div>
+        <div><h3>PC building workshop</h3>
+          <ul class="dg-meta"><li><i data-lucide="map-pin"></i>DYGI Drive, Brooklyn Park</li><li><i data-lucide="clock"></i>Sat, 10 am to 12 pm</li></ul>
+          <div class="dg-labels"><span class="dg-label dg-label-strong">Full</span></div></div>
+        <div class="dg-event-foot"><button class="dg-btn dg-btn-secondary" disabled>Save a spot</button></div>
+      </article>
+      <article class="dg-event">
+        <div class="dg-date"><small>Feb</small><b>4</b></div>
+        <div><h3>Tech Hub info night</h3>
+          <ul class="dg-meta"><li><i data-lucide="map-pin"></i>Minneapolis</li><li><i data-lucide="clock"></i>Thu, 6 pm to 7:30 pm</li></ul>
+          <div class="dg-labels"><span class="dg-label">Parents and teens</span></div></div>
+        <div class="dg-event-foot"><button class="dg-btn dg-btn-secondary">Save a spot</button></div>
+      </article>
+    </div>
+
+    <p class="rows-head">The same events as a longer list</p>
+    <div class="dg-event-rows">
+      <div class="dg-event-row">
+        <div class="dg-date"><small>Jan</small><b>16</b></div>
+        <div><h3>Drive open play day</h3><ul class="dg-meta"><li><i data-lucide="map-pin"></i>Northside community center, Minneapolis</li><li><i data-lucide="clock"></i>Sat, 1 pm to 4 pm</li></ul></div>
+        <div class="dg-labels"><span class="dg-label">Free</span></div>
+        <button class="dg-btn dg-btn-secondary">Save a spot</button>
+      </div>
+      <div class="dg-event-row">
+        <div class="dg-date"><small>Jan</small><b>23</b></div>
+        <div><h3>PC building workshop</h3><ul class="dg-meta"><li><i data-lucide="map-pin"></i>DYGI Drive, Brooklyn Park</li><li><i data-lucide="clock"></i>Sat, 10 am to 12 pm</li></ul></div>
+        <div class="dg-labels"><span class="dg-label dg-label-strong">Full</span></div>
+        <button class="dg-btn dg-btn-secondary" disabled>Save a spot</button>
+      </div>
+      <div class="dg-event-row">
+        <div class="dg-date"><small>Feb</small><b>4</b></div>
+        <div><h3>Tech Hub info night</h3><ul class="dg-meta"><li><i data-lucide="map-pin"></i>Minneapolis</li><li><i data-lucide="clock"></i>Thu, 6 pm to 7:30 pm</li></ul></div>
+        <div class="dg-labels"><span class="dg-label">Parents and teens</span></div>
+        <button class="dg-btn dg-btn-secondary">Save a spot</button>
+      </div>
+      <div class="dg-event-row">
+        <div class="dg-date"><small>Mar</small><b>6</b></div>
+        <div><h3>Family game night and PC building workshop with the DYGI Academy instructors</h3><ul class="dg-meta"><li><i data-lucide="map-pin"></i>Minneapolis Central Library, Doty Board Room, 300 Nicollet Mall</li><li><i data-lucide="clock"></i>Sat, 5 pm to 8 pm</li></ul></div>
+        <div></div>
+        <button class="dg-btn dg-btn-secondary">Save a spot</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ex" id="empty">
+  <div class="wrap">
+    <p class="uses">The events section with nothing coming up. Uses: section header, empty state, newsletter sign-up, text input, buttons</p>
+    <div class="dg-section-head">
+      <div><h2>Upcoming events</h2><p>Where to find DYGI next.</p></div>
+    </div>
+    <div class="dg-empty">
+      <h3>No events coming up</h3>
+      <p>New dates go up here first. Leave your email to hear about the next one.</p>
+      <div class="dg-signup"><form onsubmit="return false"><input class="dg-input" type="email" placeholder="Your email" aria-label="Your email"><button class="dg-btn dg-btn-primary">Sign up</button></form></div>
+    </div>
+  </div>
+</section>
+
+<section class="ex" id="program">
+  <div class="wrap">
+    <p class="uses">The top of a program page on dygi.org. Uses: photo, quote, buttons</p>
+    <div class="program">
+      <div>
+        <h2>DYGI Drive</h2>
+        <p class="one-line">A gaming truck that comes to your party or your school.</p>
+        <blockquote class="dg-quote">
+          <p>"DYGI Drive meets kids where they are."</p>
+          <footer><img src="photos/hal-face.jpg" alt=""><div><cite>Hal Reynolds</cite>Founder of DYGI</div></footer>
+        </blockquote>
+        <div class="ctas">
+          <a class="dg-btn dg-btn-primary" href="#program">Book a party <i data-lucide="arrow-right"></i></a>
+          <a class="dg-btn dg-btn-secondary" href="#program">Bring it to your school</a>
+        </div>
+      </div>
+      <figure class="dg-figure dg-ratio-4x3"><img src="photos/9625.jpg" alt="Kids gaming inside DYGI Drive"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="ex" id="booking" data-theme="dark">
+  <div class="wrap">
+    <p class="uses">Drive's booking form, on the dark theme. Uses: step header, text input, option chips, date tile, total bar, buttons</p>
+    <div class="booking">
+      <div>
+        <h3 class="dg-step-head"><span class="dg-step-num">1</span>Where's the party?</h3>
+        <div class="dg-field"><label for="ex-address">Party address</label><input class="dg-input" id="ex-address" placeholder="Start typing the address"><p class="dg-hint">Type the party address to see the trip charge.</p></div>
+      </div>
+      <div>
+        <h3 class="dg-step-head"><span class="dg-step-num">2</span>When?</h3>
+        <div class="dg-chips" style="margin-bottom:12px">
+          <button class="dg-chip" aria-pressed="true">Dec</button><button class="dg-chip">Jan</button><button class="dg-chip">Feb</button><button class="dg-chip">Mar</button>
+        </div>
+        <div class="dg-dates">
+          <button class="dg-day"><small>Dec</small><span>Wed</span><b>9</b></button>
+          <button class="dg-day"><small></small><span>Thu</span><b>10</b></button>
+          <button class="dg-day is-booked" disabled><small></small><span>Fri</span><b>11</b></button>
+          <button class="dg-day" aria-pressed="true"><small></small><span>Sat</span><b>12</b></button>
+          <button class="dg-day"><small></small><span>Sun</span><b>13</b></button>
+          <button class="dg-day"><small></small><span>Mon</span><b>14</b></button>
+          <button class="dg-day"><small></small><span>Tue</span><b>15</b></button>
+          <button class="dg-day"><small></small><span>Wed</span><b>16</b></button>
+        </div>
+        <p class="dg-hint">Greyed-out days are booked. Scroll right for more dates.</p>
+      </div>
+      <div>
+        <h3 class="dg-step-head"><span class="dg-step-num">3</span>The kids</h3>
+        <div class="dg-chips">
+          <button class="dg-chip" aria-pressed="true">Up to 8</button><button class="dg-chip">9 to 16</button><button class="dg-chip">17 to 24</button><button class="dg-chip">25 and up</button>
+        </div>
+      </div>
+      <div class="dg-total-bar">
+        <div class="dg-total"><span>Total</span><b>$799</b></div>
+        <button class="dg-btn dg-btn-primary">Pay $799</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap" id="footer">
+  <footer class="dg-footer">
+    <div class="dg-footer-grid">
+      <div><div class="dg-footer-brand">DYGI</div></div>
+      <div><h4>Programs</h4><ul><li><a href="#footer">DYGI Drive</a></li><li><a href="#footer">Tech Hub</a></li><li><a href="#footer">Academy</a></li><li><a href="#footer">The DYGI app</a></li></ul></div>
+      <div><h4>DYGI</h4><ul><li><a href="#footer">About</a></li><li><a href="#footer">Partners</a></li><li><a href="#footer">hello@dygi.org</a></li></ul></div>
+    </div>
+    <p class="dg-footer-base">© 2026 DYGI</p>
+  </footer>
+</div>
+
+<script>lucide.createIcons();</script>
+</body>
+</html>

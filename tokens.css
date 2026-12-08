@@ -28,6 +28,7 @@
 
   --r: 18px;
   --r-button: 999px;
+  --r-sm: 12px; /* small corner: inputs, date tiles and the step number badge */
 
   --icon-set: "lucide"; /* lucide-react or lucide@1.88.0 */
   --icon-sm: 16px;

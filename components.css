@@ -1,0 +1,289 @@
+/* DYGI components: the parts DYGI Drive already uses, pulled out so dygi.org can use them too.
+   Load tokens.css first. Every colour, type size, font, corner and icon size here is a token,
+   so each part follows the light or dark theme of whatever it sits in.
+   Class names start with dg-. States use is-* classes (is-hover, is-focus, is-selected, is-booked)
+   so a page can show a state without interaction. Real pages get the same look from :hover,
+   :focus-visible, :disabled and aria-pressed="true". */
+
+/* Buttons. Primary is the one main action, secondary is a second choice, and the text link sits in sentences. */
+.dg-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 24px;
+  border-radius: var(--r-button); border: 1px solid transparent;
+  font-family: var(--body); font-size: var(--size-body); font-weight: 700; line-height: 1.2;
+  text-align: center; text-decoration: none; cursor: pointer;
+  transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1), background 160ms cubic-bezier(0.23, 1, 0.32, 1), border-color 160ms cubic-bezier(0.23, 1, 0.32, 1), opacity 160ms;
+}
+.dg-btn svg { width: var(--icon-md); height: var(--icon-md); stroke-width: var(--icon-stroke); flex: none; }
+.dg-btn:active { transform: scale(.97); }
+.dg-btn:focus-visible, .dg-btn.is-focus { outline: 2px solid var(--orange); outline-offset: 3px; }
+/* Drive's disabled fade. Chips reuse it. */
+.dg-btn:disabled, .dg-btn[aria-disabled="true"] { cursor: default; opacity: .55; transform: none; }
+
+.dg-btn-primary { background: var(--orange); color: var(--orange-ink); }
+.dg-btn-primary:hover:not(:disabled), .dg-btn-primary.is-hover { background: var(--orange-hover); }
+
+.dg-btn-secondary { background: transparent; color: var(--text); border-color: var(--line-strong); }
+.dg-btn-secondary:hover:not(:disabled), .dg-btn-secondary.is-hover { border-color: var(--text-2); }
+
+.dg-link {
+  color: var(--link); font: inherit; background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--link-underline);
+  text-decoration-thickness: 2px; text-underline-offset: 3px;
+}
+.dg-link:hover:not(:disabled), .dg-link.is-hover { color: var(--orange-hover); text-decoration-color: var(--orange-hover); }
+.dg-link:focus-visible, .dg-link.is-focus { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 2px; }
+.dg-link:disabled, .dg-link[aria-disabled="true"] { cursor: default; opacity: .55; pointer-events: none; }
+
+/* Text input, with a label above and a hint line below. */
+.dg-field { display: block; }
+.dg-field label { display: block; margin-bottom: 6px; font-family: var(--body); font-size: var(--size-small); font-weight: 500; color: var(--text-2); }
+.dg-input {
+  display: block; width: 100%; height: 50px; padding: 0 14px;
+  border-radius: var(--r-sm); border: 1px solid var(--line-strong); background: var(--dg-input-bg, var(--surface-2));
+  font-family: var(--body); font-size: var(--size-body); color: var(--text);
+}
+.dg-input::placeholder { color: var(--text-3); }
+.dg-input:focus, .dg-input.is-focus { outline: none; border-color: var(--orange); }
+.dg-hint { margin: 8px 0 0; font-family: var(--body); font-size: var(--size-small); line-height: 1.45; color: var(--text-3); }
+
+/* On white, fields sit on the page with a border, like the open date tiles. */
+:root, [data-theme="dark"] { --dg-input-bg: var(--surface-2); }
+[data-theme="light"] { --dg-input-bg: var(--bg); }
+
+/* Toggle: a yes or no switch with its label beside it. Markup: <label class="dg-toggle"><input type="checkbox"> Label</label> */
+.dg-toggle { display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; font-family: var(--body); font-size: var(--size-small); color: var(--text-2); }
+.dg-toggle input {
+  appearance: none; -webkit-appearance: none; flex: none; margin: 0; position: relative; cursor: pointer;
+  width: 44px; height: 26px; border-radius: var(--r-button);
+  background: var(--surface-2); border: 1px solid var(--line-strong);
+  transition: background 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.dg-toggle input::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--text-2); transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), background 160ms;
+}
+.dg-toggle input:checked { background: var(--text); border-color: var(--text); }
+.dg-toggle input:checked::after { transform: translateX(18px); background: var(--bg); }
+.dg-toggle input:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+
+/* Option chips: pick one answer from a short list. Put them in a .dg-chips row. */
+.dg-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.dg-chip {
+  min-height: 36px; padding: 0 14px; border-radius: var(--r-button);
+  border: 1px solid var(--line-strong); background: transparent; cursor: pointer;
+  font-family: var(--body); font-size: var(--size-small); font-weight: 500; color: var(--text-2);
+  transition: all 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.dg-chip:hover:not(:disabled) { color: var(--text); border-color: var(--text-3); }
+.dg-chip[aria-pressed="true"], .dg-chip.is-selected { background: var(--text); color: var(--bg); border-color: var(--text); }
+.dg-chip:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.dg-chip:disabled, .dg-chip.is-disabled { cursor: default; opacity: .55; }
+
+/* Date strip: a scrolling row of day tiles. The month shows on the first tile and on the first of each month. */
+.dg-dates {
+  display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x proximity;
+  padding: 5px 4px 10px; margin: -5px -4px 0; scroll-padding-inline: 4px; /* room for the focus ring inside the scroll */
+  scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent;
+}
+.dg-day {
+  flex: none; width: 54px; padding: 6px 0 8px; display: grid; justify-items: center; gap: 1px;
+  border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface-2);
+  font-family: var(--body); font-size: var(--size-small); color: var(--text); cursor: pointer; scroll-snap-align: start;
+  transition: all 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+/* On white, a grey fill reads as greyed out, so open days in the light theme sit on the background with a stronger line.
+   :where() keeps this as weak as .dg-day, so the booked, selected and hover rules below still win.
+   The :not() keeps a dark panel inside a light page on Drive's look. */
+:where([data-theme="light"]) .dg-day:where(:not([data-theme="dark"] .dg-day)) { background: var(--bg); border-color: var(--line-strong); }
+.dg-day small { height: 1.2em; font-size: var(--size-small); line-height: 1.2; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); }
+.dg-day span { font-size: var(--size-small); line-height: 1.3; color: var(--text-3); }
+.dg-day b { font-size: var(--size-body); line-height: 1.3; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dg-day:hover:not(:disabled):not(.is-booked) { border-color: var(--text-3); }
+.dg-day:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.dg-day.is-booked { background: transparent; border-color: var(--line); cursor: default; }
+.dg-day.is-booked b, .dg-day.is-booked span { color: var(--text-3); }
+.dg-day[aria-pressed="true"], .dg-day.is-selected { background: var(--orange); border-color: var(--orange); }
+.dg-day[aria-pressed="true"] :is(b, span, small), .dg-day.is-selected :is(b, span, small) { color: var(--orange-ink); }
+
+/* Numbered step header: <h3 class="dg-step-head"><span class="dg-step-num">1</span>Where's the party?</h3> */
+.dg-step-head {
+  display: flex; align-items: center; gap: 10px; margin: 0 0 14px;
+  font-family: var(--display); font-size: var(--size-h4); font-stretch: 105%; font-weight: 700;
+  letter-spacing: -0.01em; line-height: var(--display-leading); color: var(--text);
+}
+.dg-step-num {
+  flex: none; display: grid; place-items: center; width: 20px; height: 20px;
+  border-radius: var(--r-sm); background: var(--surface-2); color: var(--text-2);
+  font-family: var(--body); font-size: var(--size-small); font-stretch: 100%; font-weight: 700; line-height: 1; letter-spacing: 0;
+}
+
+/* Total bar: the total and the next action. Add .dg-total-bar-pinned to fix it to the bottom of the screen, as Drive does on phones. */
+.dg-total-bar {
+  display: flex; align-items: center; gap: 12px; padding: 10px 16px;
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line-strong);
+}
+.dg-total-bar-pinned { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+.dg-total { display: grid; line-height: 1.1; margin-right: auto; }
+.dg-total span { font-family: var(--body); font-size: var(--size-small); color: var(--text-3); }
+.dg-total b { font-family: var(--display); font-stretch: var(--display-width); font-size: var(--size-h4); font-weight: 900; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--text); }
+.dg-total-bar .dg-btn { min-height: 46px; padding: 0 22px; }
+
+/* Offer card: one of the main paths through the site, with a title, a line and a link. */
+.dg-offer {
+  display: grid; gap: 6px; align-content: start; padding: 18px 20px;
+  border-radius: var(--r); border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  color: var(--text); text-decoration: none;
+  transition: border-color 160ms cubic-bezier(0.23, 1, 0.32, 1), transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.dg-offer:hover, .dg-offer.is-hover { border-color: var(--orange); transform: translateY(-2px); }
+.dg-offer:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.dg-offer b { font-family: var(--display); font-stretch: 105%; font-size: var(--size-h4); font-weight: 800; letter-spacing: var(--display-tracking); line-height: 1.15; }
+.dg-offer span { font-family: var(--body); font-size: var(--size-body); line-height: 1.45; color: var(--text-2); }
+.dg-offer i { margin-top: 4px; font-family: var(--body); font-style: normal; font-size: var(--size-body); font-weight: 700; color: var(--link); }
+.dg-offer i::after { content: " \2192"; }
+[data-theme="light"] .dg-offer i { text-decoration: underline; text-decoration-color: var(--link-underline); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* Info list card: short facts stacked in one card. A row can hold a .dg-info-list of two-column lines. */
+.dg-info { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.dg-info-row { background: var(--bg); padding: 28px; }
+.dg-info-row h3 { margin: 0 0 10px; font-family: var(--display); font-size: var(--size-h4); font-stretch: 105%; font-weight: var(--display-weight); letter-spacing: var(--display-tracking); line-height: var(--display-leading); color: var(--text); }
+.dg-info-row p { margin: 0; font-family: var(--body); font-size: var(--size-body); line-height: var(--body-leading); color: var(--text-2); }
+.dg-info-list { list-style: none; padding: 0; margin: 0; font-family: var(--body); font-size: var(--size-body); color: var(--text-2); }
+.dg-info-list li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+.dg-info-list li span:last-child { color: var(--text); font-weight: 500; text-align: right; white-space: nowrap; }
+
+/* Timeline: what happens, in order. It runs down the page. Add .dg-timeline-across to run it across on wide screens. */
+.dg-timeline { display: grid; border-left: 1px solid var(--line); padding-left: 20px; }
+.dg-timeline-step { position: relative; padding: 0 0 32px; }
+.dg-timeline-step:last-child { padding-bottom: 0; }
+.dg-timeline-step::before { content: ""; position: absolute; left: -25px; top: 4px; width: 9px; height: 9px; background: var(--text-3); }
+.dg-timeline-step h3 { margin: 0 0 10px; font-family: var(--display); font-size: var(--size-h4); font-stretch: 108%; font-weight: var(--display-weight); letter-spacing: var(--display-tracking); line-height: var(--display-leading); color: var(--text); }
+.dg-timeline-step p { margin: 0; font-family: var(--body); font-size: var(--size-body); line-height: var(--body-leading); color: var(--text-2); }
+@media (min-width: 961px) {
+  .dg-timeline-across { grid-auto-flow: column; grid-auto-columns: 1fr; border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+  .dg-timeline-across .dg-timeline-step { padding: 28px 24px 0 0; }
+  .dg-timeline-across .dg-timeline-step::before { left: 0; top: -5px; }
+}
+
+/* Section header: a heading, one line under it, and an optional link on the right that wraps under on narrow screens. */
+.dg-section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; margin: 0 0 28px; }
+.dg-section-head > div { flex: 1 1 420px; min-width: 0; }
+.dg-section-head h2 { margin: 0; font-family: var(--display); font-size: var(--size-h2); font-stretch: var(--display-width); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); line-height: var(--display-leading); color: var(--text); text-wrap: balance; }
+.dg-section-head p { margin: 12px 0 0; max-width: 620px; font-family: var(--body); font-size: var(--size-body); line-height: var(--body-leading); color: var(--text-2); }
+.dg-section-head .dg-link { flex: none; font-family: var(--body); font-size: var(--size-body); font-weight: 600; }
+
+/* Status label: a short fact you can't already see, like Free, Ages 8 to 12 or Full. Add .dg-label-strong for a fact that changes what someone can do. */
+.dg-label {
+  display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; white-space: nowrap;
+  border-radius: var(--r-button); border: 1px solid var(--line-strong);
+  font-family: var(--body); font-size: var(--size-small); font-weight: 600; line-height: 1; color: var(--text-2);
+}
+.dg-label-strong { color: var(--text); border-color: var(--text); }
+.dg-labels { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Date block: the month and day for events and news. Add .dg-date-lg for the larger size. */
+:root, [data-theme="dark"] { --dg-date-bg: var(--surface-2); }
+[data-theme="light"] { --dg-date-bg: var(--surface); }
+.dg-date {
+  flex: none; display: grid; justify-items: center; align-content: center; gap: 2px; width: 64px; padding: 10px 0;
+  border-radius: var(--r-sm); background: var(--dg-date-bg); color: var(--text);
+}
+.dg-date small { font-family: var(--body); font-size: var(--size-small); font-weight: 700; line-height: 1.2; letter-spacing: .04em; text-transform: uppercase; color: var(--text-2); }
+.dg-date b { font-family: var(--display); font-size: var(--size-h4); font-stretch: var(--display-width); font-weight: var(--display-weight); line-height: 1; font-variant-numeric: tabular-nums; }
+.dg-date-lg { width: 88px; padding: 14px 0; }
+.dg-date-lg b { font-size: var(--size-h3); }
+
+/* Photo with a caption, in a set shape: .dg-ratio-16x9, .dg-ratio-4x3 or .dg-ratio-1x1. */
+.dg-figure { margin: 0; }
+.dg-figure img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: var(--r); background: var(--surface); }
+.dg-ratio-16x9 img { aspect-ratio: 16 / 9; }
+.dg-ratio-4x3 img { aspect-ratio: 4 / 3; }
+.dg-ratio-1x1 img { aspect-ratio: 1 / 1; }
+.dg-figure figcaption { margin-top: 10px; font-family: var(--body); font-size: var(--size-small); line-height: 1.45; color: var(--text-2); }
+
+/* Quote: someone's words, with who said it and their role. */
+.dg-quote { margin: 0; max-width: 620px; }
+.dg-quote p { margin: 0; padding-left: 20px; border-left: 2px solid var(--line-strong); font-family: var(--body); font-size: var(--size-body); font-weight: 400; line-height: var(--body-leading); color: var(--text); text-wrap: pretty; }
+.dg-quote footer { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-family: var(--body); font-size: var(--size-small); line-height: 1.4; color: var(--text-2); }
+/* Use a square photo cropped to the face, so the person is readable at 40px. */
+.dg-quote footer img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; background: var(--surface); }
+.dg-quote cite { display: block; font-style: normal; font-weight: 600; color: var(--text); font-size: var(--size-small); }
+
+/* Event card: one upcoming event, with its date, where and when, an optional label and one button.
+   Add .is-full and disable the button when it's full. Put cards in a .dg-event-grid. */
+.dg-event-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.dg-event {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-content: start; padding: 20px;
+  border-radius: var(--r); border: 1px solid var(--line-strong); background: var(--bg); color: var(--text);
+  transition: border-color 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.dg-event:hover, .dg-event.is-hover { border-color: var(--text-3); }
+.dg-event h3 { margin: 0 0 10px; font-family: var(--display); font-size: var(--size-h4); font-stretch: 105%; font-weight: var(--display-weight); letter-spacing: var(--display-tracking); line-height: 1.15; overflow-wrap: anywhere; }
+.dg-meta { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-family: var(--body); font-size: var(--size-small); line-height: 1.4; color: var(--text-2); }
+.dg-meta li { display: flex; align-items: flex-start; gap: 8px; overflow-wrap: anywhere; }
+.dg-meta svg { width: var(--icon-sm); height: var(--icon-sm); stroke-width: var(--icon-stroke); flex: none; margin-top: 1px; }
+.dg-event > .dg-date { align-self: start; }
+.dg-event .dg-labels { margin-top: 12px; }
+.dg-event-foot { grid-column: 1 / -1; display: flex; }
+.dg-event-foot .dg-btn { flex: 1; min-height: 46px; }
+
+/* Event row: the same event in one line, for a long list. Put rows in a .dg-event-rows list. They stack when the list is narrow. */
+.dg-event-rows { container-type: inline-size; border-top: 1px solid var(--line); }
+.dg-event-row {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px 20px;
+  padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--text);
+}
+.dg-event-row h3 { margin: 0 0 6px; font-family: var(--body); font-size: var(--size-body); font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.dg-event-row .dg-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.dg-event-row .dg-btn { min-height: 44px; padding: 0 18px; }
+@container (max-width: 640px) {
+  .dg-event-row { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+  .dg-event-row .dg-labels, .dg-event-row .dg-btn { grid-column: 2; justify-self: start; }
+}
+
+/* Newsletter sign-up: one email field and a button, side by side, stacking when narrow. */
+.dg-signup { container-type: inline-size; }
+.dg-signup form { display: flex; gap: 8px; }
+.dg-signup .dg-input { flex: 1; min-width: 0; }
+.dg-signup .dg-btn { flex: none; min-height: 50px; }
+.dg-signup .dg-hint { margin-top: 8px; }
+@container (max-width: 420px) {
+  .dg-signup form { flex-direction: column; }
+  .dg-signup .dg-input { flex: none; }
+}
+
+/* Empty state: what shows when there's nothing in a list yet, with a way to hear about the next one. */
+.dg-empty { padding: 32px; border-radius: var(--r); background: var(--surface); }
+.dg-empty h3 { margin: 0 0 8px; font-family: var(--display); font-size: var(--size-h4); font-stretch: 105%; font-weight: var(--display-weight); letter-spacing: var(--display-tracking); line-height: 1.15; color: var(--text); }
+.dg-empty > p { margin: 0 0 20px; max-width: 520px; font-family: var(--body); font-size: var(--size-body); line-height: var(--body-leading); color: var(--text-2); }
+.dg-empty .dg-signup { max-width: 520px; }
+
+/* Footer: the wordmark, every program, and the ways to reach DYGI. */
+.dg-footer { container-type: inline-size; padding: 56px 0 28px; border-top: 1px solid var(--line); font-family: var(--body); color: var(--text-2); }
+.dg-footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+.dg-footer-brand { font-family: var(--display); font-size: var(--size-h4); font-stretch: 125%; font-weight: 900; letter-spacing: -0.01em; color: var(--text); }
+.dg-footer-brand + p { margin: 10px 0 0; max-width: 320px; font-size: var(--size-small); line-height: 1.5; }
+.dg-footer h4 { margin: 0 0 12px; font-size: var(--size-small); font-weight: 600; color: var(--text); }
+.dg-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: var(--size-small); }
+.dg-footer a { color: var(--text-2); text-decoration: none; }
+.dg-footer a:hover { color: var(--text); text-decoration: underline; text-decoration-color: var(--link-underline); text-underline-offset: 3px; }
+.dg-footer a:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 2px; }
+.dg-footer-base { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: var(--size-small); color: var(--text-3); }
+@container (max-width: 560px) {
+  .dg-footer-grid { grid-template-columns: 1fr 1fr; }
+  .dg-footer-grid > :first-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 960px) {
+  .dg-chip { min-height: 44px; }
+  .dg-info-row { padding: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dg-btn, .dg-toggle input, .dg-toggle input::after, .dg-chip, .dg-day, .dg-offer, .dg-event { transition: none; }
+}

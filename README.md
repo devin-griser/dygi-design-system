@@ -16,8 +16,10 @@ Then load the tokens before your own CSS:
 
 ```css
 @import "dygi-design-system/tokens.css";
+@import "dygi-design-system/components.css";
 ```
 
+- Component class names start with `dg-`, like `.dg-btn` and `.dg-btn-secondary`.
 - Load the fonts from Google Fonts: Archivo (width and weight axes), Inter, and Silkscreen if the page has pixel art.
 - dygi.org adds `data-theme="light"` to the `html` tag. Drive uses the default dark theme.
 - Use the variables, like `var(--orange)` and `var(--size-h2)`, never the hex or pixel values.
