@@ -9,7 +9,7 @@ See it: https://dygi-design-system.vercel.app
 Install a tagged version:
 
 ```
-npm install github:devin-griser/dygi-design-system#v0.1.0
+npm install github:devin-griser/dygi-design-system#v0.3.0
 ```
 
 Then load the tokens before your own CSS:
@@ -36,6 +36,6 @@ Ask Devin before adding a new value or a new shade of orange.
 
 ## Taking an update in a site
 
-Sites stay on the version they installed until someone updates them on purpose. To update, change the tag in the install command (for example `#v0.2.0`), run the site, and check its pages before shipping.
+Sites stay on the version they installed until someone updates them on purpose. To update, change the tag in the install command (for example `#v0.4.0`), run the site, and check its pages before shipping.
 
 Version numbers: the last number goes up for a small fix, the middle number for something added or a value changed, and the first number for a change that breaks existing pages, like a renamed variable.
