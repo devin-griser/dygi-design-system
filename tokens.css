@@ -1,0 +1,86 @@
+/* DYGI design tokens: the one source for dygi.org and DYGI Drive.
+   Drive uses the default dark theme. dygi.org adds data-theme="light" to the html tag.
+   The light and dark themes also work on any element, so one page can show both.
+   Use the variables, never the raw values. Ask Devin before adding a value or a new shade of orange.
+   How to propose a change: see README.md. */
+
+:root {
+  --display: "Archivo", sans-serif;
+  --display-width: 112%;
+  --display-weight: 800;
+  --display-weight-h1: 900;
+  --display-tracking: -0.02em;
+  --display-tracking-h1: -0.035em;
+  --display-leading: 1;
+  --body: "Inter", sans-serif;
+  --body-leading: 1.55;
+  --pixel: "Silkscreen", monospace;
+  --pixel-use: "pixel-art";
+  --pixel-size: 16px;
+
+  /* Type scale: body 17px, ratio 1.333, steps H1 5, H2 4, H3 2 */
+  --size-h1: 72px;
+  --size-h2: 54px;
+  --size-h3: 30px;
+  --size-h4: 23px; /* step 1 of the scale, added 12/7 for Drive's 20 to 28px headings */
+  --size-body: 17px;
+  --size-small: 13px;
+
+  --r: 18px;
+  --r-button: 999px;
+
+  --icon-set: "lucide"; /* lucide-react or lucide@1.88.0 */
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --icon-lg: 24px;
+  --icon-stroke: 2;
+}
+
+/* Phones, at Drive's 960px breakpoint: ratio 1.2 */
+@media (max-width: 960px) {
+  :root {
+    --size-h1: 42px;
+    --size-h2: 35px;
+    --size-h3: 24px;
+    --size-h4: 20px;
+    --size-small: 14px;
+  }
+}
+
+/* Dark: DYGI Drive. Lines are Drive's and are not tuned here. */
+:root, [data-theme="dark"] {
+  --bg: #12100f;
+  --surface: #1c1816;
+  --surface-2: #26201d;
+  --text: #f3ece1;
+  --text-2: #b7aa9b;
+  --text-3: #958879;
+  --orange: #fb8500;
+  --orange-hover: #ffa159;
+  --orange-ink: #1a1009;
+  --link: #fb8500;
+  --link-underline: #fb8500;
+  --navy: #0d2348;
+  --ok: #7fd18b;
+  --line: rgba(255, 236, 214, .09);
+  --line-strong: rgba(255, 236, 214, .18);
+}
+
+/* Light: dygi.org */
+[data-theme="light"] {
+  --bg: #ffffff;
+  --surface: #f5f5f4;
+  --surface-2: #ebebea;
+  --text: #1c1816;
+  --text-2: #525252;
+  --text-3: #6b6b6b;
+  --orange: #fb8500;
+  --orange-hover: #de6c00;
+  --orange-ink: #1a1009;
+  --link: #1c1816;
+  --link-underline: #fb8500;
+  --navy: #0d2348;
+  --ok: #2a7336;
+  --line: rgba(28, 24, 22, .12);
+  --line-strong: rgba(28, 24, 22, .22);
+}
