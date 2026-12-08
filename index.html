@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=Silkscreen&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="docs.css">
 <script src="https://unpkg.com/lucide@1.88.0/dist/umd/lucide.min.js"></script>
 <style>
   * { box-sizing: border-box; }
@@ -104,15 +105,54 @@
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="logo">DYGI</div>
-    <h1 style="margin-top:28px">Design system</h1>
-    <p class="lede">The colours, type and icons for dygi.org and DYGI Drive. Both sites read the same file, <a href="tokens.css" download>tokens.css</a>, so everything on this page is drawn from it.</p>
-    <p class="lede"><a href="examples.html">See the components in real sections</a></p>
-  </header>
+<header class="docs-top">
+  <button class="menu-btn" aria-label="Open the menu" aria-expanded="false"><i data-lucide="menu"></i></button>
+  <a class="brand" href="index.html"><span class="logo">DYGI</span><span>Design system</span></a>
+  <span class="ver">v0.2.0</span>
+  <label class="search"><i data-lucide="search"></i><input type="search" placeholder="Search" aria-label="Search the docs"><kbd>/</kbd></label>
+  <nav class="top-links"><a href="examples.html">Examples</a><a href="https://github.com/devin-griser/dygi-design-system">GitHub</a></nav>
+</header>
+<div class="docs">
+  <nav class="docs-nav" aria-label="Docs"></nav>
+  <main class="docs-main">
+  <section id="overview" data-group="Get started" data-nav="Overview">
+    <h1>DYGI design system</h1>
+    <p class="lede">The colours, type, icons and components for dygi.org and DYGI Drive. Both sites install this one package, so a change here reaches both.</p>
+    <div class="cards">
+      <a class="card" href="#install"><b>Install it</b><span>Add the package to a site and load the fonts.</span></a>
+      <a class="card" href="#colours"><b>Foundations</b><span>Colours, type, icons and the rules for using them.</span></a>
+      <a class="card" href="#components"><b>Components</b><span>Buttons, inputs, cards and event lists, with code to copy.</span></a>
+      <a class="card" href="examples.html"><b>Examples</b><span>Real sections built from the components.</span></a>
+    </div>
+  </section>
 
-  <section>
+  <section id="install" data-group="Get started" data-nav="Install">
+    <h2>Install</h2>
+    <p class="sub">Add the package to the site, then import the two CSS files before your own styles.</p>
+    <pre class="code" data-theme="dark"><code>npm install github:devin-griser/dygi-design-system#v0.2.0</code></pre>
+    <pre class="code" data-theme="dark"><code>@import "dygi-design-system/tokens.css";
+@import "dygi-design-system/components.css";</code></pre>
+    <p class="sub">On a plain page, link <a href="tokens.css" download>tokens.css</a> and <a href="components.css" download>components.css</a> instead.</p>
+    <h3 class="h3">Fonts</h3>
+    <p class="sub">Load Archivo (width and weight axes) and Inter from Google Fonts. Add Silkscreen only if the page has pixel art.</p>
+    <pre class="code" data-theme="dark"><code>&lt;link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"&gt;</code></pre>
+    <h3 class="h3">Themes</h3>
+    <p class="sub">Drive uses the default dark theme. dygi.org adds <code>data-theme="light"</code> to the <code>html</code> tag. A theme also works on any element, so a dark section can sit inside a light page.</p>
+    <h3 class="h3">Icons</h3>
+    <p class="sub">Icons come from <code>lucide-react</code>, or <code>lucide@1.88.0</code> on a plain page, at a 2px stroke.</p>
+  </section>
+
+  <section id="working" data-group="Get started" data-nav="Working with it">
+    <h2>Working with it</h2>
+    <ul class="rules">
+      <li><b>Use the variables</b><span>Write <code>var(--orange)</code> and <code>var(--size-h2)</code>, never the hex or pixel values. If something isn't covered, ask Devin before adding a value.</span></li>
+      <li><b>Component classes start with dg-</b><span>States use <code>is-hover</code>, <code>is-focus</code>, <code>is-selected</code> and <code>is-booked</code> so a page can show one without interaction. Real pages get the same look from hover, focus, disabled and <code>aria-pressed</code>.</span></li>
+      <li><b>Propose changes as a pull request</b><span>Change the tokens, a component or this page on a branch. Vercel posts a preview link, Devin reviews and merges, and the change gets a version number and a line in the changelog.</span></li>
+      <li><b>Sites update on purpose</b><span>A site stays on the version it installed. To update, change the version in the install line, run the site and check its pages.</span></li>
+    </ul>
+  </section>
+
+  <section id="colours" data-group="Foundations">
     <h2>Colours</h2>
     <p class="sub">dygi.org sits on white and Drive stays dark. There's one orange, #fb8500, on both.</p>
     <div class="themes">
@@ -137,13 +177,13 @@
     </div>
   </section>
 
-  <section>
+  <section id="type" data-group="Foundations">
     <h2>Type</h2>
     <p class="sub">Headings use Archivo and everything else uses Inter. Sizes shrink on screens under 960px wide.</p>
     <div class="type-rows"></div>
   </section>
 
-  <section>
+  <section id="icons" data-group="Foundations">
     <h2>Icons</h2>
     <p class="sub">Icons come from Lucide, drawn at a 2px stroke. They take the text colour, never orange.</p>
     <div class="icons">
@@ -165,11 +205,25 @@
     </div>
   </section>
 
-  <section id="components">
+  <section id="rules" data-group="Foundations">
+    <h2>Rules</h2>
+    <p class="sub">These hold on both sites. Check a new page against them before it ships.</p>
+    <ul class="rules">
+      <li><b>Orange is for the logo and anything you can click</b><span>Buttons, link underlines and focus rings. If you can't click it and it isn't the logo, it isn't orange.</span></li>
+      <li><b>Text on orange is black</b><span>Buttons use the dark ink colour, never white.</span></li>
+      <li><b>One orange per page</b><span>Hover uses --orange-hover, which is darker on dygi.org and lighter on Drive. Ask Devin before adding any other shade.</span></li>
+      <li><b>No orange sections</b><span>Orange fills small things only, like a button. Don't put it behind a full-width section of text.</span></li>
+      <li><b>Silkscreen only goes with the pixel art</b><span>Don't use it on words people read to decide or act, like headings, buttons or prices.</span></li>
+      <li><b>A label shows a fact you can't already see</b><span>For example who it's for, how long it takes, or Full and Booked. Don't repeat the heading above it.</span></li>
+      <li><b>Decoration stays quieter than the main action</b><span>It's welcome, but on every screen the one thing to do is what stands out, and decoration isn't orange.</span></li>
+    </ul>
+  </section>
+
+  <section id="components" data-group="Components">
     <h2>Components</h2>
     <p class="sub">These are the parts both sites build from, in <a href="components.css" download>components.css</a>. Each one shows on the light theme for dygi.org and the dark theme for Drive. Class names start with dg-.</p>
 
-    <div class="comp">
+    <div class="comp" id="buttons">
       <h3>Buttons</h3>
       <p>Use the primary button for the one main action on a screen, the secondary button for a second choice, and the text link inside a sentence.</p>
       <p class="in-use"><a class="dg-link" href="examples.html#program">See it in use</a></p>
@@ -201,7 +255,7 @@
       </div>
     </div>
 
-    <div class="comp">
+    <div class="comp" id="text-input">
       <h3>Text input</h3>
       <p>Use it for anything a person types. The label sits above, and a hint line below can say what happens with the answer.</p>
       <p class="in-use"><a class="dg-link" href="examples.html#booking">See it in use</a></p>
@@ -223,7 +277,7 @@
       </div>
     </div>
 
-    <div class="comp">
+    <div class="comp" id="toggle">
       <h3>Toggle</h3>
       <p>Use it for a yes or no choice that changes the booking, like the nonprofit discount.</p>
       <div class="themes" data-demo>
@@ -237,7 +291,7 @@
       </div>
     </div>
 
-    <div class="comp">
+    <div class="comp" id="option-chips">
       <h3>Option chips</h3>
       <p>Use them when a person picks one answer from a short list, like how many kids are coming.</p>
       <p class="in-use"><a class="dg-link" href="examples.html#booking">See it in use</a></p>
@@ -263,7 +317,7 @@
       </div>
     </div>
 
-    <div class="comp">
+    <div class="comp" id="date-tile">
       <h3>Date tile</h3>
       <p>Use a row of tiles to pick a date. The month shows on the first tile and on the first of each month, and booked days are greyed out.</p>
       <p class="in-use"><a class="dg-link" href="examples.html#booking">See it in use</a></p>
@@ -296,7 +350,7 @@
       </div>
     </div>
 
-    <div class="comp">
+    <div class="comp" id="step-header">
       <h3>Step header</h3>
       <p>Use it to number the steps of a form, so people can see what comes next.</p>
       <p class="in-use"><a class="dg-link" href="examples.html#booking">See it in use</a></p>
@@ -309,7 +363,7 @@
       </div>
     </div>
 
-    <div class="comp">
+    <div class="comp" id="total-bar">
       <h3>Total bar</h3>
       <p>Use it to keep the total and the next step in view. Drive pins it to the bottom of the screen on phones.</p>
       <p class="in-use"><a class="dg-link" href="examples.html#booking">See it in use</a></p>
@@ -326,7 +380,7 @@
       </div>
     </div>
 
-    <div class="comp">
+    <div class="comp" id="offer-card">
       <h3>Offer card</h3>
       <p>Use it to send people down one of the main paths through the site, like parties or schools.</p>
       <div class="themes" data-demo>
@@ -344,7 +398,7 @@
       </div>
     </div>
 
-    <div class="comp">
+    <div class="comp" id="info-list-card">
       <h3>Info list card</h3>
       <p>Use it for the short facts people need before they decide. A row can hold a sentence or a two-column list.</p>
       <div class="themes" data-demo>
@@ -364,7 +418,7 @@
       </div>
     </div>
 
-    <div class="comp">
+    <div class="comp" id="timeline">
       <h3>Timeline</h3>
       <p>Use it to show what happens in order. It runs down the page, and the <code class="nw">dg-timeline-across</code> class runs it across on wide screens.</p>
       <div class="themes" data-demo>
@@ -379,7 +433,7 @@
       </div>
     </div>
 
-    <div class="comp">
+    <div class="comp" id="section-header">
       <h3>Section header</h3>
       <p>Use it to open a section with a heading and one line under it. The link on the right is optional and wraps under on phones.</p>
       <p class="in-use"><a class="dg-link" href="examples.html#events">See it in use</a></p>
@@ -394,7 +448,7 @@
       </div>
     </div>
 
-    <div class="comp">
+    <div class="comp" id="status-label">
       <h3>Status label</h3>
       <p>Use it for a short fact someone can't already see. The strong one is for a fact that changes what they can do, like Full.</p>
       <p class="in-use"><a class="dg-link" href="examples.html#events">See it in use</a></p>
@@ -409,7 +463,7 @@
       </div>
     </div>
 
-    <div class="comp">
+    <div class="comp" id="date-block">
       <h3>Date block</h3>
       <p>Use it to show the date of an event or a story at a glance. It comes in two sizes.</p>
       <p class="in-use"><a class="dg-link" href="examples.html#events">See it in use</a></p>
@@ -424,7 +478,7 @@
       </div>
     </div>
 
-    <div class="comp">
+    <div class="comp" id="photo-with-caption">
       <h3>Photo with caption</h3>
       <p>Use it for real photos of DYGI. Pick one of three shapes so photos line up across a page. The caption is optional.</p>
       <p class="in-use"><a class="dg-link" href="examples.html#program">See it in use</a></p>
@@ -440,7 +494,7 @@
       </div>
     </div>
 
-    <div class="comp">
+    <div class="comp" id="quote">
       <h3>Quote</h3>
       <p>Use it for someone's own words, with who they are. Keep it to a few sentences.</p>
       <p class="in-use"><a class="dg-link" href="examples.html#program">See it in use</a></p>
@@ -455,7 +509,7 @@
       </div>
     </div>
 
-    <div class="comp">
+    <div class="comp" id="event-card">
       <h3>Event card</h3>
       <p>Use it for an upcoming event: the date, where and when, an optional label, and one button. When it's full, the label says so and the button turns off.</p>
       <p class="in-use"><a class="dg-link" href="examples.html#events">See it in use</a></p>
@@ -494,7 +548,7 @@
       </div>
     </div>
 
-    <div class="comp">
+    <div class="comp" id="event-row">
       <h3>Event row</h3>
       <p>Use it for the same events in a longer list. Rows stack when the list is narrow.</p>
       <p class="in-use"><a class="dg-link" href="examples.html#events">See it in use</a></p>
@@ -519,7 +573,7 @@
       </div>
     </div>
 
-    <div class="comp">
+    <div class="comp" id="newsletter-sign-up">
       <h3>Newsletter sign-up</h3>
       <p>Use it to collect an email so people hear about what's next. The field and button stack when space is narrow.</p>
       <p class="in-use"><a class="dg-link" href="examples.html#empty">See it in use</a></p>
@@ -531,7 +585,7 @@
       </div>
     </div>
 
-    <div class="comp">
+    <div class="comp" id="empty-state">
       <h3>Empty state</h3>
       <p>Use it when a list has nothing in it yet. Say what will show up here and give a way to hear about it.</p>
       <p class="in-use"><a class="dg-link" href="examples.html#empty">See it in use</a></p>
@@ -547,7 +601,7 @@
       </div>
     </div>
 
-    <div class="comp">
+    <div class="comp" id="footer">
       <h3>Footer</h3>
       <p>Use it at the bottom of every page on both sites, so every program is one click away.</p>
       <p class="in-use"><a class="dg-link" href="examples.html#footer">See it in use</a></p>
@@ -567,34 +621,21 @@
     </div>
   </section>
 
-  <section>
-    <h2>How to use it</h2>
-    <p class="sub">These hold on both sites.</p>
-    <ul class="rules">
-      <li><b>Orange is for the logo and anything you can click</b><span>Buttons, link underlines and focus rings. If you can't click it and it isn't the logo, it isn't orange.</span></li>
-      <li><b>Text on orange is black</b><span>Buttons use the dark ink colour, never white.</span></li>
-      <li><b>One orange per page</b><span>Hover uses --orange-hover, which is darker on dygi.org and lighter on Drive. Ask Devin before adding any other shade.</span></li>
-      <li><b>No orange sections</b><span>Orange fills small things only, like a button. Don't put it behind a full-width section of text.</span></li>
-      <li><b>Silkscreen only goes with the pixel art</b><span>Don't use it on words people read to decide or act, like headings, buttons or prices.</span></li>
-      <li><b>A label shows a fact you can't already see</b><span>For example who it's for, how long it takes, or Full and Booked. Don't repeat the heading above it.</span></li>
-      <li><b>Decoration stays quieter than the main action</b><span>It's welcome, but on every screen the one thing to do is what stands out, and decoration isn't orange.</span></li>
-    </ul>
-  </section>
-
-  <section>
-    <div class="use">
-      <h2>Building with it</h2>
-      <ol>
-        <li>Install it with <code>npm install github:devin-griser/dygi-design-system#v0.1.0</code> and import <code>dygi-design-system/tokens.css</code>, or link <a href="tokens.css" download>tokens.css</a> on a plain page. Load the fonts from Google Fonts: Archivo (width and weight axes), Inter, and Silkscreen if the page has pixel art.</li>
-        <li>dygi.org adds <code>data-theme="light"</code> to the <code>html</code> tag. Drive uses the default dark theme.</li>
-        <li>Use the variables, like <code>var(--orange)</code> and <code>var(--size-h2)</code>, never the hex or pixel values. If something isn't covered, ask Devin before adding a value.</li>
-        <li>Icons come from <code>lucide-react</code>, or <code>lucide@1.88.0</code> on a plain page.</li>
-        <li>For the components, import <code>dygi-design-system/components.css</code> after the tokens. Their class names start with <code>dg-</code>.</li>
-      </ol>
+  <section id="examples" data-group="Examples" data-nav="Real sections">
+    <h2>Examples</h2>
+    <p class="sub">Real sections built from the components, so you can see how the parts fit together.</p>
+    <div class="cards">
+      <a class="card" href="examples.html#events"><b>Upcoming events</b><span>Section header, event cards and event rows on dygi.org.</span></a>
+      <a class="card" href="examples.html#empty"><b>No events yet</b><span>The empty state with a newsletter sign-up.</span></a>
+      <a class="card" href="examples.html#program"><b>Program page top</b><span>The Drive program page on dygi.org, with a photo and a quote.</span></a>
+      <a class="card" href="examples.html#booking"><b>Drive booking</b><span>Steps, chips, dates and the total bar on the dark theme.</span></a>
     </div>
   </section>
+
+  </main>
 </div>
 
+<script src="docs.js"></script>
 <script>
   const COLOURS = [
     ['--bg', 'Background'],
