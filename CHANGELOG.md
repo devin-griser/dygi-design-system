@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0, 2026-12-08
+
+- Added a tweak panel to the docs. It shows on preview links and locally, never on the shared link, and copies changes out for a pull request.
+- Added a reference under each component (classes, states and dials) and a built Do and Don't for eight of them.
+- Added live contrast checks for every colour pair in both themes.
+
 ## 0.2.0, 2026-12-08
 
 - Added components.css with the parts DYGI Drive already uses: buttons and the text link, the text input, the toggle, option chips, the date tile, the step header, the total bar, the offer card, the info list card and the timeline. Their type sizes now sit on the scale.

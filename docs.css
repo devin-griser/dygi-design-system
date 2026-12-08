@@ -92,3 +92,66 @@ html { scroll-padding-top: calc(var(--top-h) + 24px); }
   .docs-main > section { padding-bottom: 56px; margin-bottom: 56px; }
 }
 @media (prefers-reduced-motion: reduce) { .docs-nav { transition: none; } }
+
+/* Do and Don't, built from the real components. */
+.dodont { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.dd { margin: 0; min-width: 0; }
+.dd-stage { padding: 24px; border: 1px solid var(--line-strong); border-radius: var(--r) var(--r) 0 0; background: var(--bg); color: var(--text); min-height: 120px; display: grid; align-content: center; overflow: hidden; }
+.dd-stage .row { display: flex; flex-wrap: wrap; gap: 10px; }
+.dd-stage .eyebrow { margin: 0 0 8px; font-family: var(--body); font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--text-3); }
+.dd-stage .dg-section-head { margin: 0; }
+.dd-stage .dg-section-head h2 { font-size: var(--size-h3); }
+.dd figcaption { display: flex; gap: 10px; padding: 12px 16px; border: 1px solid var(--line-strong); border-top: 2px solid var(--text); border-radius: 0 0 var(--r) var(--r); font-size: 14px; line-height: 1.45; color: var(--text-2); }
+.dd-dont figcaption { border-top-color: var(--text-3); border-top-style: dashed; }
+.dd figcaption svg { width: var(--icon-sm); height: var(--icon-sm); flex: none; margin-top: 2px; color: var(--text); }
+.dd figcaption b { color: var(--text); font-weight: 600; }
+
+/* Reference table under each component. */
+.ref { width: 100%; margin-top: 20px; border-collapse: collapse; font-size: 14px; }
+.ref th, .ref td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-top: 1px solid var(--line); }
+.ref th { width: 120px; font-weight: 600; color: var(--text); }
+.ref td { color: var(--text-2); }
+.ref code { font-size: 12.5px; margin: 0 4px 4px 0; display: inline-block; }
+
+/* Contrast checks. */
+.contrast { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.contrast-theme { border: 1px solid var(--line-strong); border-radius: var(--r); padding: 8px 20px; background: var(--bg); color: var(--text); }
+.cpair { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.cpair:first-child { border-top: 0; }
+.cpair .aa { display: grid; place-items: center; width: 44px; height: 32px; border-radius: 8px; font-weight: 700; font-size: 15px; }
+.cpair small { display: block; color: var(--text-3); font-size: 12px; }
+.cpair .ratio { font-family: var(--mono); font-size: 13px; text-align: right; }
+.cpair .ratio b { display: block; font-family: var(--body); font-size: 12px; font-weight: 600; }
+.cpair.fails .ratio b { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; }
+
+/* Tweak panel. Shows only on preview links and on this computer, never on the shared link. */
+.tweak-btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: var(--r-button); border: 1px solid var(--line-strong); background: transparent; color: var(--text); font-family: var(--body); font-size: 13px; font-weight: 600; cursor: pointer; }
+.tweak-btn svg { width: 15px; height: 15px; }
+.tweak-btn .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
+.tweak {
+  position: fixed; top: var(--top-h); right: 0; bottom: 0; z-index: 45; width: 340px; overflow-y: auto;
+  background: var(--bg); color: var(--text); border-left: 1px solid var(--line-strong);
+  transform: translateX(100%); transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1); font-family: var(--body);
+}
+body.tweak-open .tweak { transform: none; box-shadow: -12px 0 40px color-mix(in srgb, var(--text) 12%, transparent); }
+.tweak-head { position: sticky; top: 0; z-index: 1; padding: 16px 20px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.tweak-head p { margin: 4px 0 12px; font-size: 13px; line-height: 1.45; color: var(--text-2); }
+.tweak-head .row { display: flex; gap: 8px; }
+.tweak-head .row button { flex: 1; white-space: nowrap; padding: 0 14px; font-size: 14px; }
+.tweak-group { padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.tweak-group h4 { margin: 0 0 10px; font-family: var(--body); font-size: 13px; font-weight: 600; letter-spacing: 0; }
+.dial { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; padding: 6px 0; font-size: 13px; }
+.dial span { color: var(--text-2); }
+.dial span.changed { color: var(--text); font-weight: 600; }
+.dial input[type="color"] { width: 36px; height: 26px; padding: 0; border: 1px solid var(--line-strong); border-radius: 6px; background: none; cursor: pointer; }
+.dial input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--text); }
+.dial select { font: inherit; font-size: 13px; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); }
+.dial output { font-family: var(--mono); font-size: 12px; color: var(--text-2); }
+.tweak-out { margin: 0; white-space: pre-wrap; font-size: 12px; }
+
+@media (max-width: 960px) {
+  .dodont, .contrast { grid-template-columns: 1fr; }
+  .tweak { width: 100%; }
+  .tweak-btn span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .tweak { transition: none; } }
