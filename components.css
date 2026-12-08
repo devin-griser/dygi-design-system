@@ -142,6 +142,7 @@
 .dg-offer span { font-family: var(--body); font-size: var(--size-body); line-height: 1.45; color: var(--text-2); }
 .dg-offer i { margin-top: 4px; font-family: var(--body); font-style: normal; font-size: var(--size-body); font-weight: 700; color: var(--link); }
 .dg-offer i::after { content: " \2192"; }
+[data-theme="light"] .dg-offer i { text-decoration: underline; text-decoration-color: var(--link-underline); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
 /* Info list card: short facts stacked in one card. A row can hold a .dg-info-list of two-column lines. */
 .dg-info { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
