@@ -1,6 +1,6 @@
 # Changelog
 
-## Next
+## 0.4.0, 2026-12-08
 
 - Added DYGI's official logo, stacked and horizontal, as SVG files in `logo/`, with a Logo page in the docs. They're David Le's Dec 5 exports, unchanged.
 

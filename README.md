@@ -9,7 +9,7 @@ See it: https://dygi-design-system.vercel.app
 Install a tagged version:
 
 ```
-npm install github:devin-griser/dygi-design-system#v0.3.0
+npm install github:devin-griser/dygi-design-system#v0.4.0
 ```
 
 Then load the tokens before your own CSS:
