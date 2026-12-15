@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0, 2026-12-15
+
+- Added the token check, `check-tokens.mjs`. It finds colours, font sizes, timings and corners typed in by hand where a token should be used. It runs on every pull request here, and a site can run it with `npx dygi-check-tokens <file.css>`.
+- Added AGENTS.md: how to build with the system and how to change it, for people and for AI tools. CLAUDE.md points to it.
+- The components' 160ms timings now use --dur-fast. Nothing looks different.
+
 ## 0.6.0, 2026-12-15
 
 Moves the parts dygi.org built for itself into the system, so Drive and anything after it can use them. The site looks the same: every page was checked at phone and desktop width, in light and dark, before and after.
