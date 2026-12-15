@@ -288,3 +288,183 @@
 @media (prefers-reduced-motion: reduce) {
   .dg-btn, .dg-toggle input, .dg-toggle input::after, .dg-chip, .dg-day, .dg-offer, .dg-event { transition: none; }
 }
+
+/* Page: smooth scrolling to a link on the same page, with room left for the sticky nav. */
+html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 96px; }
+@media (max-width: 960px) {
+  [id] { scroll-margin-top: 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Nav: logo, links, the Programs dropdown and one action. Under 960px the links fold into a full-screen menu behind the burger, and the bar hides on scroll down and comes back on scroll up.
+   States the script sets: .open on .dg-nav-menu, .is-scrolled, .is-away and .is-sheet-open on .dg-nav, .dg-menu-open on <html>. */
+.dg-nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.dg-nav-logo { display: block; flex: none; }
+.dg-nav-logo img { display: block; height: 30px; width: auto; }
+.dg-nav-links { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.dg-nav-link { display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 12px; border: 0; border-radius: var(--r-button); background: none; color: var(--text); font: 500 15px/1 var(--body); text-decoration: none; cursor: pointer; }
+.dg-nav-link svg { width: var(--icon-sm); height: var(--icon-sm); stroke-width: var(--icon-stroke); transition: transform var(--dur-fast) var(--ease-out); }
+.dg-nav-link:hover { background: var(--surface); }
+.dg-nav-link[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--link-underline); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.dg-nav-link:focus-visible, .dg-nav-logo:focus-visible, .dg-nav-burger:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.dg-nav-menu { position: relative; }
+.dg-nav-menu.open .dg-nav-link svg { transform: rotate(180deg); }
+.dg-nav-panel { position: absolute; top: calc(100% + 10px); left: -8px; width: 340px; padding: 8px; display: grid; gap: 2px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--bg); box-shadow: 0 12px 32px rgba(28, 24, 22, .10); opacity: 0; transform: translateY(-4px) scale(.98); transform-origin: top left; pointer-events: none; visibility: hidden; transition: opacity 140ms, transform var(--dur-fast) var(--ease-out), visibility 0s var(--dur-fast); }
+.dg-nav-menu.open .dg-nav-panel { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity 140ms, transform var(--dur-fast) var(--ease-out), visibility 0s; }
+.dg-nav-panel a { display: grid; gap: 2px; padding: 10px 12px; border-radius: var(--r-sm); color: var(--text); text-decoration: none; }
+.dg-nav-panel a:hover, .dg-nav-panel a:focus-visible { background: var(--surface); outline: none; }
+.dg-nav-panel b { font-size: 15px; font-weight: 600; }
+.dg-nav-panel span { font-size: var(--size-small); color: var(--text-2); }
+.dg-nav-cta { min-height: 44px !important; padding: 0 20px !important; font-size: 15px !important; }
+.dg-nav-burger { display: none; width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: var(--r-button); background: none; color: var(--text); cursor: pointer; place-items: center; }
+.dg-nav-burger svg { width: var(--icon-md); height: var(--icon-md); }
+.dg-nav-sheet { display: none; }
+@media (max-width: 960px) {
+  .dg-nav-logo img { height: 24px; }
+  .dg-nav-links { display: none; }
+  .dg-nav-cta { margin-left: auto; min-height: 40px !important; padding: 0 14px !important; font-size: 14px !important; }
+  .dg-nav-burger { display: grid; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dg-nav-panel, .dg-nav-link svg { transition: none; }
+}
+.dg-nav { border-bottom: 1px solid transparent; transition: border-color var(--dur-fast); }
+.dg-nav.is-scrolled { border-bottom-color: var(--line); }
+@media (max-width: 960px) {
+  .dg-nav { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; transition: transform var(--dur-base) var(--ease-out), border-color var(--dur-fast); }
+  .dg-nav.is-away { transform: translateY(-100%); }
+  .dg-nav.is-away:focus-within { transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .dg-nav { transition: border-color var(--dur-fast); }
+  }
+}
+@media (max-width: 960px) {
+  .dg-nav-cta { position: relative; margin-left: auto; min-height: 36px !important; padding: 0 16px !important; font-size: 15px !important; }
+  .dg-nav-cta::after { content: ""; position: absolute; inset: -4px 0; }
+  .dg-nav-burger { width: 44px; height: 44px; margin-right: -10px; border: 0; border-radius: 50%; }
+  .dg-nav-burger svg { width: 24px; height: 24px; stroke-width: 2; }
+  .dg-nav-burger .ic-close, .dg-nav.is-sheet-open .dg-nav-burger .ic-open { display: none; }
+  .dg-nav.is-sheet-open .dg-nav-burger .ic-close { display: block; }
+  .dg-nav.is-sheet-open { border-bottom-color: var(--line); }
+  .dg-nav-sheet { display: block; position: absolute; top: 100%; left: 0; right: 0; height: calc(100dvh - 56px); overflow-y: auto; overscroll-behavior: contain; background: var(--bg); visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity 180ms var(--ease-out), transform var(--dur-base) var(--ease-out), visibility 0s var(--dur-base); }
+  .dg-nav.is-sheet-open .dg-nav-sheet { visibility: visible; opacity: 1; transform: none; transition: opacity 180ms var(--ease-out), transform var(--dur-base) var(--ease-out), visibility 0s; }
+  .dg-nav-sheet-programs { display: grid; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .dg-nav-sheet-programs a { display: grid; gap: 2px; padding: 12px 0; color: var(--text); text-decoration: none; }
+  .dg-nav-sheet-programs b { font-size: 20px; font-weight: 600; line-height: 1.25; }
+  .dg-nav-sheet-programs span { font-size: 15px; color: var(--text-2); }
+  .dg-nav-sheet-links { display: grid; padding-top: 12px; }
+  .dg-nav-sheet-links a { display: flex; align-items: center; min-height: 48px; color: var(--text); font-size: 20px; font-weight: 600; text-decoration: none; }
+  .dg-nav-sheet a[aria-current] b, .dg-nav-sheet-links a[aria-current] { text-decoration: underline; text-decoration-color: var(--link-underline); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .dg-nav-sheet a:active { color: var(--text-2); }
+  html.dg-menu-open { overflow: hidden; }
+}
+@media (max-width: 960px) and (prefers-reduced-motion: reduce) {
+  .dg-nav-sheet, .dg-nav.is-sheet-open .dg-nav-sheet { transform: none; transition: opacity 120ms linear, visibility 0s; }
+}
+
+/* Footer, four columns: the wordmark and a line, then three columns of links. Its bottom row holds the base line and the theme picker. */
+.dg-footer-4 { grid-template-columns: 2fr 1fr 1fr 1fr !important; }
+.dg-footer-logo { height: 26px; width: auto; display: block; }
+.dg-footer-4 p { margin: 14px 0 0; max-width: 280px; font-size: var(--size-small); line-height: 1.5; }
+@media (max-width: 960px) {
+  .dg-footer-4 { grid-template-columns: 1fr 1fr !important; }
+  .dg-footer-4 > :first-child { grid-column: 1 / -1; }
+}
+.dg-footer-bottom { margin-top: 40px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.dg-footer-bottom .dg-footer-base { margin: 0; }
+
+/* Theme picker: light, dark or match the device. Three icon buttons in a radiogroup. */
+.dg-theme-pick { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--r-button); border: 1px solid var(--line); }
+.dg-theme-pick button { all: unset; cursor: pointer; width: 30px; height: 30px; display: grid; place-items: center; border-radius: var(--r-button); color: var(--text-3); }
+.dg-theme-pick button svg { width: var(--icon-sm); height: var(--icon-sm); }
+.dg-theme-pick button:hover { color: var(--text); }
+.dg-theme-pick button[aria-checked="true"] { background: var(--surface-2); color: var(--text); }
+.dg-theme-pick button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .dg-theme-pick button { width: 40px; height: 40px; }
+}
+
+/* Segmented switch: two or three choices side by side, like One-time and Monthly. Markup: role="radiogroup" with buttons that carry aria-checked. */
+.dg-segmented { display: inline-flex; align-self: flex-start; padding: 4px; border-radius: var(--r-button); background: var(--surface); }
+.dg-segmented button { min-height: 36px; padding: 0 16px; border: 0; border-radius: var(--r-button); background: none; font: 600 var(--size-small)/1 var(--body); color: var(--text-2); cursor: pointer; }
+.dg-segmented button[aria-checked="true"] { background: var(--bg); color: var(--text); box-shadow: 0 1px 3px rgba(28, 24, 22, .12); }
+.dg-segmented button:focus-visible, .dg-amounts button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.dg-segmented button { transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+.dg-segmented button:active, .dg-amounts button:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) {
+  .dg-segmented button:active, .dg-amounts button:active { transform: none; }
+}
+@media (max-width: 640px) {
+  .dg-segmented button { min-height: 44px; }
+}
+
+/* Preset amounts: a grid of choices with an amount and a line under it, plus an Other field with a $ inside. */
+.dg-amounts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dg-amounts button { display: grid; gap: 2px; justify-items: start; padding: 12px 14px; border-radius: var(--r-sm); border: 1px solid var(--line-strong); background: var(--bg); text-align: left; cursor: pointer; font-family: var(--body); color: var(--text); transition: border-color 140ms; }
+.dg-amounts button:hover { border-color: var(--text-3); }
+.dg-amounts button b { font-size: var(--size-h4); font-weight: 700; font-variant-numeric: tabular-nums; }
+.dg-amounts button span { font-size: var(--size-small); }
+.dg-amounts button[aria-checked="true"] { border: 2px solid var(--text); padding: 11px 13px; }
+.dg-amount-other { position: relative; display: block; }
+.dg-amount-other span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-2); }
+.dg-amount-other .dg-input { padding-left: 28px; }
+.dg-amounts button { align-content: start; }
+.dg-amounts button { transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+
+/* Form result: the thank-you line that replaces a sent form, and the error line under a form that failed. */
+.dg-thanks { margin: 0; font-weight: 600; color: var(--text); animation: dg-thanks-in var(--dur-base) var(--ease-out); }
+.dg-thanks:focus { outline: none; }
+@keyframes dg-thanks-in {from { opacity: 0; transform: translateY(6px); } }
+@keyframes dg-thanks-fade {from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .dg-thanks { animation-name: dg-thanks-fade; }
+}
+.dg-err { margin: 12px 0 0; color: var(--text); font-weight: 600; }
+
+/* Sponsor wall: logos in greyscale on white tiles, four across, two on phones. Each <img> sets --h, its height in px, so logos of different shapes look the same size. */
+.dg-sponsors { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.dg-sponsors li { display: flex; align-items: center; justify-content: center; height: 112px; padding: 20px 28px; background: #ffffff; border: 1px solid var(--line); border-radius: var(--r-sm); }
+.dg-sponsors img { display: block; max-width: 100%; height: var(--h); width: auto; object-fit: contain; filter: grayscale(1) contrast(1.1); opacity: .72; mix-blend-mode: multiply; }
+@media (max-width: 560px) {
+  .dg-sponsors { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .dg-sponsors li { height: 88px; padding: 16px 18px; }
+  .dg-sponsors img { height: calc(var(--h) * .8); }
+}
+html:not([data-theme="light"]) .dg-sponsors li { background: var(--surface); }
+html:not([data-theme="light"]) .dg-sponsors img { filter: grayscale(1) contrast(1.1) invert(1); mix-blend-mode: screen; }
+
+/* Photo placeholder: holds a photo's space with a line on what belongs there until the real one comes. .dg-ph-filled and .dg-ph-img hold the photo once it does. */
+.dg-ph { position: relative; width: 100%; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 24px; border-radius: var(--r); background: var(--surface); border: 1px dashed var(--line-strong); color: var(--text-3); text-align: center; }
+.dg-ph svg { width: 32px; height: 32px; stroke-width: 1.5; }
+.dg-ph span { max-width: 280px; font-size: var(--size-small); line-height: 1.45; }
+.dg-figure > .dg-ph { height: 100%; }
+.dg-ph { border: 0; }
+.dg-ph-img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--r); background: var(--surface); }
+.dg-ph-filled { display: block; padding: 0 !important; border: 0; overflow: hidden; background: var(--surface); }
+.dg-ph-filled img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Load-in: headings rise in word by word and blocks fade up as they scroll into view. The script adds .in, and --d on an element delays it in ms.
+   <html class="lite"> is the lighter version the script picks for slow phones, and reduced motion gets a short fade. */
+.rv-w { display: inline-block; vertical-align: top; overflow: clip; padding-bottom: .14em; margin-bottom: -.14em; }
+.rv-w > span { display: inline-block; }
+[data-rv="h"]:not(.in) .rv-w > span { translate: 0 112%; }
+[data-rv="h"].in .rv-w > span { animation: rv-word 700ms var(--ease-out) backwards; animation-delay: var(--d, 0ms); }
+[data-rv="i"]:not(.in) { opacity: 0; }
+[data-rv="i"].in { animation: rv-up 640ms var(--ease-out) backwards; animation-delay: var(--d, 0ms); }
+@keyframes rv-word {from { translate: 0 112%; } }
+@keyframes rv-up {from { opacity: 0; translate: 0 18px; } }
+@keyframes rv-fade {from { opacity: 0; } }
+html.rv-wait main > section:first-child { visibility: hidden; }
+[data-rv="i"][data-rv-fade].in { animation: rv-fade 700ms var(--ease-out) backwards; animation-delay: var(--d, 0ms); }
+@media (prefers-reduced-motion: reduce) {
+  [data-rv="h"]:not(.in) .rv-w > span { translate: none; }
+  [data-rv="h"]:not(.in) { opacity: 0; }
+  [data-rv="h"].in .rv-w > span { animation: none; }
+  [data-rv="h"].in, [data-rv="i"].in { animation: rv-fade 300ms ease-out backwards; animation-delay: 0ms; }
+}
+html.lite [data-rv="h"].in .rv-w > span { animation: rv-fade 400ms ease backwards; animation-delay: var(--d, 0ms); }
+html.lite [data-rv="h"]:not(.in) .rv-w > span { translate: none; opacity: 0; }
+html.lite [data-rv="i"].in { animation: rv-fade 400ms ease backwards; animation-delay: var(--d, 0ms); }

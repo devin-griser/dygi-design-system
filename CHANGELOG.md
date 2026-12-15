@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.0, 2026-12-15
+
+Moves the parts dygi.org built for itself into the system, so Drive and anything after it can use them. The site looks the same: every page was checked at phone and desktop width, in light and dark, before and after.
+
+- Added the nav: logo, links, the Programs dropdown and one action, folding into a full-screen menu on phones, with a bar that hides on scroll down.
+- Added the four-column footer, with a bottom row for the theme picker (light, dark or match the device).
+- Added the segmented switch (One-time and Monthly on the donate card) and the preset amounts grid with an Other field.
+- Added the thank-you and error lines for forms, the sponsor wall and the photo placeholder.
+- Added the load-in motion: headings rise word by word, blocks fade up, with a lighter version for slow phones and a short fade for reduced motion.
+- Added two timing tokens, --dur-fast (160ms) and --dur-base (240ms). The new parts use them.
+
 ## 0.5.0, 2026-12-15
 
 Brings in what the new dygi.org changed while it was being built, Dec 9 to 14.
