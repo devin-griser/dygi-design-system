@@ -54,12 +54,15 @@
   }
 
   // Copy buttons, on samples and on the install blocks.
+  // A loose block gets the same header bar as the samples, so the button never sits on the code.
   document.querySelectorAll('pre.code').forEach(pre => {
     if (pre.previousElementSibling?.classList.contains('code-head')) return;
-    const b = document.createElement('button');
-    b.className = 'copy'; b.type = 'button'; b.innerHTML = '<i data-lucide="copy"></i>Copy';
-    b.style.cssText = 'position:absolute;top:10px;right:10px';
-    pre.append(b);
+    const wrap = document.createElement('div');
+    wrap.className = 'code-wrap';
+    pre.before(wrap);
+    wrap.innerHTML = '<div class="code-head"><span></span><button class="copy" type="button"><i data-lucide="copy"></i>Copy</button></div>';
+    wrap.querySelector('span').textContent = pre.dataset.label || 'Code';
+    wrap.append(pre);
   });
   document.addEventListener('click', e => {
     const b = e.target.closest('.copy');
