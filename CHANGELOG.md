@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0, 2026-12-15
+
+Brings in what the new dygi.org changed while it was being built, Dec 9 to 14.
+
+- Added --ease-out, the one motion curve, and every component now uses it in place of the raw curve.
+- Headings on phones get a little more line height (1.1), less tightening and 106% width, after Devin said "some of the type felt tight".
+- Chips and toggles animate only their colours, and a selected chip no longer changes on hover.
+- The offer card lifts on hover only with a mouse or trackpad, so it doesn't stick lifted after a tap on a phone.
+
 ## 0.4.0, 2026-12-08
 
 - Added DYGI's official logo, stacked and horizontal, as SVG files in `logo/`, with a Logo page in the docs. They're David Le's Dec 5 exports, unchanged.

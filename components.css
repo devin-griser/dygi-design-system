@@ -12,7 +12,7 @@
   border-radius: var(--r-button); border: 1px solid transparent;
   font-family: var(--body); font-size: var(--size-body); font-weight: 700; line-height: 1.2;
   text-align: center; text-decoration: none; cursor: pointer;
-  transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1), background 160ms cubic-bezier(0.23, 1, 0.32, 1), border-color 160ms cubic-bezier(0.23, 1, 0.32, 1), opacity 160ms;
+  transition: transform 120ms var(--ease-out), background 160ms var(--ease-out), border-color 160ms var(--ease-out), opacity 160ms;
 }
 .dg-btn svg { width: var(--icon-md); height: var(--icon-md); stroke-width: var(--icon-stroke); flex: none; }
 .dg-btn:active { transform: scale(.97); }
@@ -57,11 +57,11 @@
   appearance: none; -webkit-appearance: none; flex: none; margin: 0; position: relative; cursor: pointer;
   width: 44px; height: 26px; border-radius: var(--r-button);
   background: var(--surface-2); border: 1px solid var(--line-strong);
-  transition: background 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: background 160ms var(--ease-out);
 }
 .dg-toggle input::after {
   content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
-  background: var(--text-2); transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), background 160ms;
+  background: var(--text-2); transition: transform 200ms var(--ease-out), background 160ms;
 }
 .dg-toggle input:checked { background: var(--text); border-color: var(--text); }
 .dg-toggle input:checked::after { transform: translateX(18px); background: var(--bg); }
@@ -73,9 +73,9 @@
   min-height: 36px; padding: 0 14px; border-radius: var(--r-button);
   border: 1px solid var(--line-strong); background: transparent; cursor: pointer;
   font-family: var(--body); font-size: var(--size-small); font-weight: 500; color: var(--text-2);
-  transition: all 140ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out), border-color 140ms var(--ease-out);
 }
-.dg-chip:hover:not(:disabled) { color: var(--text); border-color: var(--text-3); }
+.dg-chip:hover:not(:disabled):not([aria-pressed="true"]):not(.is-selected) { color: var(--text); border-color: var(--text-3); }
 .dg-chip[aria-pressed="true"], .dg-chip.is-selected { background: var(--text); color: var(--bg); border-color: var(--text); }
 .dg-chip:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 .dg-chip:disabled, .dg-chip.is-disabled { cursor: default; opacity: .55; }
@@ -90,7 +90,7 @@
   flex: none; width: 54px; padding: 6px 0 8px; display: grid; justify-items: center; gap: 1px;
   border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface-2);
   font-family: var(--body); font-size: var(--size-small); color: var(--text); cursor: pointer; scroll-snap-align: start;
-  transition: all 140ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out), border-color 140ms var(--ease-out);
 }
 /* On white, a grey fill reads as greyed out, so open days in the light theme sit on the background with a stronger line.
    :where() keeps this as weak as .dg-day, so the booked, selected and hover rules below still win.
@@ -138,9 +138,10 @@
   background: color-mix(in srgb, var(--bg) 60%, transparent);
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   color: var(--text); text-decoration: none;
-  transition: border-color 160ms cubic-bezier(0.23, 1, 0.32, 1), transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
-.dg-offer:hover, .dg-offer.is-hover { border-color: var(--orange); transform: translateY(-2px); }
+.dg-offer.is-hover { border-color: var(--orange); transform: translateY(-2px); }
+@media (hover: hover) and (pointer: fine) { .dg-offer:hover { border-color: var(--orange); transform: translateY(-2px); } }
 .dg-offer:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 .dg-offer b { font-family: var(--display); font-stretch: 105%; font-size: var(--size-h4); font-weight: 800; letter-spacing: var(--display-tracking); line-height: 1.15; }
 .dg-offer span { font-family: var(--body); font-size: var(--size-body); line-height: 1.45; color: var(--text-2); }
@@ -220,7 +221,7 @@
 .dg-event {
   display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-content: start; padding: 20px;
   border-radius: var(--r); border: 1px solid var(--line-strong); background: var(--bg); color: var(--text);
-  transition: border-color 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: border-color 160ms var(--ease-out);
 }
 .dg-event:hover, .dg-event.is-hover { border-color: var(--text-3); }
 .dg-event h3 { margin: 0 0 10px; font-family: var(--display); font-size: var(--size-h4); font-stretch: 105%; font-weight: var(--display-weight); letter-spacing: var(--display-tracking); line-height: 1.15; overflow-wrap: anywhere; }
