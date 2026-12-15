@@ -26,6 +26,8 @@
   --size-body: 17px;
   --size-small: 13px;
 
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* the site's one motion curve, added 12/9 with Devin's OK */
+
   --r: 18px;
   --r-button: 999px;
   --r-sm: 12px; /* small corner: inputs, date tiles and the step number badge */
@@ -45,6 +47,12 @@
     --size-h3: 24px;
     --size-h4: 20px;
     --size-small: 14px;
+    /* Phone type, Dec 9 (Devin: "some of the type felt tight"). Apple and Material set big headings at about 1.1 to 1.2 line height
+       and don't tighten a face further at phone sizes, so headings get more room between lines and less squeeze between letters */
+    --display-leading: 1.1;
+    --display-tracking: -0.01em;
+    --display-tracking-h1: -0.015em;
+    --display-width: 106%;
   }
 }
 
