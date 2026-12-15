@@ -27,6 +27,8 @@
   --size-small: 13px;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* the site's one motion curve, added 12/9 with Devin's OK */
+  --dur-fast: 160ms; /* hovers, presses, small menus opening */
+  --dur-base: 240ms; /* bigger moves: the phone menu, the nav hiding, a thank-you line */
 
   --r: 18px;
   --r-button: 999px;
