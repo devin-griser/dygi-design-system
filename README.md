@@ -35,6 +35,16 @@ Then load the tokens before your own CSS:
 
 Ask Devin before adding a new value or a new shade of orange.
 
+## Before a pull request
+
+Read AGENTS.md. Then run the token check on your CSS, which finds values typed in where a token should be used:
+
+```
+npx dygi-check-tokens path/to/your.css
+```
+
+In this repo it runs on every pull request against `components.css`.
+
 ## Taking an update in a site
 
 Sites stay on the version they installed until someone updates them on purpose. To update, change the tag in the install command (for example `#v0.4.0`), run the site, and check its pages before shipping.
