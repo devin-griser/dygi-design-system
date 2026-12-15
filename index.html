@@ -94,7 +94,7 @@
   .states.stack { flex-direction: column; align-items: stretch; }
   .states + .states { margin-top: 24px; }
   .state { display: grid; gap: 8px; justify-items: start; min-width: 0; }
-  .states.stack .state { justify-items: stretch; }
+  .states.stack .state { justify-items: stretch; grid-template-columns: minmax(0, 1fr); }
   .state-label { font-size: var(--size-small); color: var(--text-3); }
   .comp > p.in-use { margin: -12px 0 20px; font-size: var(--size-small); }
   .fig-demo { display: grid; grid-template-columns: 2fr 1.5fr 1fr; gap: 16px; align-items: start; }
@@ -116,7 +116,7 @@
 <header class="docs-top">
   <button class="menu-btn" aria-label="Open the menu" aria-expanded="false"><i data-lucide="menu"></i></button>
   <a class="brand" href="index.html"><span class="logo">DYGI</span><span>Design system</span></a>
-  <span class="ver">v0.4.0</span>
+  <span class="ver">v0.7.0</span>
   <label class="search"><i data-lucide="search"></i><input type="search" placeholder="Search" aria-label="Search the docs"><kbd>/</kbd></label>
   <nav class="top-links"><a href="examples.html">Examples</a><a href="https://github.com/devin-griser/dygi-design-system">GitHub</a></nav>
 </header>
@@ -137,13 +137,13 @@
   <section id="install" data-group="Get started" data-nav="Install">
     <h2>Install</h2>
     <p class="sub">Add the package to the site, then import the two CSS files before your own styles.</p>
-    <pre class="code" data-theme="dark"><code>npm install github:devin-griser/dygi-design-system#v0.4.0</code></pre>
-    <pre class="code" data-theme="dark"><code>@import "dygi-design-system/tokens.css";
+    <pre class="code" data-theme="dark" data-label="Terminal"><code>npm install github:devin-griser/dygi-design-system#v0.7.0</code></pre>
+    <pre class="code" data-theme="dark" data-label="CSS"><code>@import "dygi-design-system/tokens.css";
 @import "dygi-design-system/components.css";</code></pre>
     <p class="sub">On a plain page, link <a href="tokens.css" download>tokens.css</a> and <a href="components.css" download>components.css</a> instead.</p>
     <h3 class="h3">Fonts</h3>
     <p class="sub">Load Archivo (width and weight axes) and Inter from Google Fonts. Add Silkscreen only if the page has pixel art.</p>
-    <pre class="code" data-theme="dark"><code>&lt;link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"&gt;</code></pre>
+    <pre class="code" data-theme="dark" data-label="HTML"><code>&lt;link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"&gt;</code></pre>
     <h3 class="h3">Themes</h3>
     <p class="sub">Drive uses the default dark theme. dygi.org adds <code>data-theme="light"</code> to the <code>html</code> tag. A theme also works on any element, so a dark section can sit inside a light page.</p>
     <h3 class="h3">Icons</h3>
